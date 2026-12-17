@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Stop My Dynasty</title>
+<meta name="claude:search" content="A history website for a twelve-team fantasy football keeper league, covering every season since 2007. Members browse champions, a season-by-season finish grid, manager career pages with records, earnings and accolades, full season standings, league records and head-to-head rivalries. It looks like a stadium program on a turf-green field with hanging championship banners. Also known as a fantasy league almanac, hall of fame, or record book.">
+<meta name="theme-color" content="#0f4a35">
+<meta name="description" content="Stop My Dynasty keeper league history: champions, standings, records and rivalries since 2007.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 34 34%27%3E%3Ccircle cx=%2717%27 cy=%2717%27 r=%2717%27 fill=%27%230f4a35%27/%3E%3Cellipse cx=%2717%27 cy=%2717%27 rx=%2712%27 ry=%277.5%27 transform=%27rotate(-35 17 17)%27 fill=%27%23a0552a%27/%3E%3Cpath d=%27M12 22 22 12%27 stroke=%27white%27 stroke-width=%271.6%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4ef,#0b130f);--card:light-dark(#fff,#121c17);--ink:light-dark(#13201a,#e8eee9);--mute:light-dark(#55655c,#98a99f);--line:light-dark(#dce0d8,#24322b);--turf:#0f4a35;--turf2:light-dark(#0f4a35,#4fae82);--flag:#ffd21f;--c2:light-dark(#0f4a35,#3a9e72);--c3:light-dark(#9fcdb5,#1f4434);--c3t:light-dark(#0b2a1d,#e8eee9);--c4:light-dark(#e7eae4,#17211c);--c5:light-dark(#c8371e,#cf4a31);--neg:light-dark(#c8371e,#e86a52);--miss:light-dark(#03241a,#3d8f6a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:22px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 20px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+th:first-child,td:first-child,.l{text-align:left}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--turf);color:#fff;display:flex;align-items:center;gap:16px;padding:env(safe-area-inset-top,0px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));min-height:60px;box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 21px/1 "Barlow Condensed",sans-serif;flex:none}
+.brand svg{flex:none}
+.nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+.nav a{flex:none;text-decoration:none;padding:0 12px;min-height:44px;display:flex;align-items:center;gap:6px;border-radius:8px;font-weight:600;color:#d6e8de}
+.nav svg{display:none}
+.hint{display:none;font-size:14px;color:var(--mute);margin:0 0 8px}
+.nav a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav a[aria-current]{background:#fff;color:var(--turf)}
+.nav a:focus-visible,button:focus-visible,select:focus-visible,.cell:focus-visible{outline:3px solid var(--flag);outline-offset:2px}
+@media(max-width:640px){
+.top{min-height:52px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:30;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;background:var(--turf);border-top:1px solid rgba(255,255,255,.18);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px));overflow:visible}
+.nav a{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:0;font-size:13px;border-radius:10px;color:#cfe3d8}
+.nav svg{display:block}
+.nav a[aria-current]{background:rgba(255,255,255,.12);color:var(--flag)}
+body{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}
+.hint{display:block}
+.kf{gap:18px 12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.kf b{font-size:30px}
+.ban{height:96px;padding-top:8px}.ban b{font-size:18px}.ban i{margin-top:6px}.banners{gap:10px 6px}
+}
+</style>
+<header class="top">
+  <a class="brand" href="#home" aria-label="Stop My Dynasty home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><ellipse cx="17" cy="17" rx="15" ry="9.5" transform="rotate(-35 17 17)" fill="#8a4a24"/><path d="M11 23 23 11" stroke="#fff" stroke-width="1.6"/><path d="M14 17.5l2.5 2.5M16.5 15l2.5 2.5M19 12.5l2.5 2.5" stroke="#fff" stroke-width="1.4"/></svg>
+    <span>Stop My Dynasty</span>
+  </a>
+  <nav class="nav" id="nav">
+    <a href="#home"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7v9h-6v-6H9v6H3z"/></svg>Home</a><a href="#managers"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16.5 14.3c2.6.2 4.4 1.9 5 4.7"/></svg>Managers</a><a href="#seasons"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Seasons</a><a href="#records"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v4M8 21h8"/></svg>Records</a><a href="#rivalries"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 4l9 9M4 4h4M4 4v4M20 4l-9 9M20 4h-4M20 4v4M7 15l-3 3 2 2 3-3M17 15l3 3-2 2-3-3"/></svg>Rivalries</a>
+  </nav>
+</header>
+
+<style>
+.hero{background:var(--turf) repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),rgba(255,255,255,.07) calc(10% - 2px) 10%);color:#fff}
+.hero .hw{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p{color:#cfe3d8;max-width:46ch;margin:12px 0 0}
+.banners{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:14px 8px;border-top:6px solid #082a1e;padding-top:0}
+.ban{position:relative;background:#f6f5ee;color:var(--turf);height:140px;clip-path:polygon(0 0,100% 0,100% 84%,50% 100%,0 84%);display:flex;flex-direction:column;align-items:center;padding-top:12px;text-decoration:none;box-shadow:inset 0 -26px 0 -20px var(--turf)}
+.ban b{font:700 21px/1 "Barlow Condensed",sans-serif}
+.ban i{font:700 14px/1.1 "Barlow Condensed",sans-serif;text-align:center;margin-top:10px;padding:0 2px;white-space:nowrap}
+.ban.now{background:var(--flag);color:#13201a}
+.ban:hover{filter:brightness(.94)}
+.kf{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin-top:clamp(28px,4vw,48px);border-top:1px solid rgba(255,255,255,.22);padding-top:20px}
+.kf div{font-size:14px;color:#cfe3d8}
+.kf b{display:block;font:700 clamp(30px,3.6vw,42px)/1 "Barlow Condensed",sans-serif;color:#fff;margin-bottom:4px}
+.kf b em{font-style:normal;color:var(--flag)}
+@media(max-width:820px){.hero .hw{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.banners{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+<main id="app" aria-live="polite"></main>
+
+<style>
+.grid-key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin:0 0 14px}
+.grid-key span{display:flex;align-items:center;gap:6px}
+.grid-key i{width:18px;height:18px;border-radius:4px;display:inline-block}
+.dyn{border-collapse:separate;border-spacing:3px;width:auto}
+.dyn th,.dyn td{border:0;padding:0}
+.dyn thead th{font-size:13px;text-align:center;padding-bottom:4px}
+.dyn thead a{text-decoration:none}
+.dyn td.nm{position:sticky;left:0;background:var(--bg);padding-right:10px;white-space:nowrap;font-weight:600;text-align:left;z-index:1}
+.dyn td.nm a{text-decoration:none}.dyn td.nm a:hover{text-decoration:underline}
+.cell{width:34px;height:30px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+.f1{background:var(--flag);color:#13201a}.f2{background:var(--c2);color:#fff}.f3{background:var(--c3);color:var(--c3t)}.f4{background:var(--c4);color:var(--mute)}.f5{background:var(--c5);color:#fff}.f0{color:var(--line)}
+.dyn tr.alum td.nm{font-weight:500;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.sec+.sec{border-top:1px solid var(--line)}
+button,select{font:inherit;font-size:16px;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 14px;cursor:pointer}
+th button{all:unset;cursor:pointer;color:inherit}th button:hover{color:var(--ink)}
+th[aria-sort] button::after{content:" ▾"}th[aria-sort=ascending] button::after{content:" ▴"}
+td a,.lnk{text-decoration:none;font-weight:600}td a:hover,.lnk:hover{text-decoration:underline}
+.mgrs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.mc{display:block;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;transition:transform .15s}
+.mc:hover{transform:translateY(-2px);border-color:var(--turf2)}
+.mc h3{font-size:24px}
+.mc .tro{color:var(--mute);font-size:14px;margin:4px 0 12px;min-height:22px}
+.spark{display:flex;gap:2px;height:30px;align-items:flex-end;margin-bottom:12px}
+.spark i{flex:1;border-radius:2px 2px 0 0}
+.mc dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin:0}
+.mc dt{font-size:13px;color:var(--mute)}.mc dd{margin:0;font:700 22px/1.1 "Barlow Condensed",sans-serif}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:99px;font-weight:700;font-size:14px;background:var(--flag);color:#13201a;text-decoration:none}
+.phead{background:var(--turf);color:#fff}
+.chip.sacko{background:var(--c5);color:#fff}
+.sbs{border-collapse:separate;border-spacing:3px;width:auto}
+.sbs th,.sbs td{border:0;padding:0;text-align:center}
+.sbs thead th{font-size:13px;padding-bottom:4px}.sbs thead a{text-decoration:none}
+.sbs th.rl{position:sticky;left:0;background:var(--bg);text-align:left;padding-right:12px;font-size:14px;color:var(--mute);font-weight:600;z-index:1;white-space:nowrap}
+.sbs td .cell{width:auto;min-width:50px;font-size:13px}
+.sbs td span.v{display:flex;align-items:center;justify-content:center;min-width:50px;height:30px;border-radius:5px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:500;padding:0 4px}
+.sbs td span.v.lead{font-weight:700;border-color:var(--turf2)}
+.phead .sub{color:#cfe3d8;margin-top:8px}
+.phead h1{font-size:clamp(40px,6vw,60px)}
+.back{color:#cfe3d8;text-decoration:none;font-weight:600;display:inline-block;margin-bottom:14px;min-height:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.acc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.acc div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.acc b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif}
+.acc span{font-weight:600}.acc small{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+.acc .hi b{color:var(--turf2)}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:var(--kw,5.5em) minmax(0,1fr) 4.6em;align-items:center;gap:10px;font-size:15px}
+.br .t{height:20px;background:var(--c4);border-radius:4px;overflow:hidden;position:relative}
+.br .t i{position:absolute;top:0;bottom:0;left:0;background:var(--turf2);border-radius:0 4px 4px 0}
+.br .t i.gold{background:var(--flag)}
+.br .v{text-align:right;font-weight:600}
+.br .k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.div .t{background:transparent;border-left:0}
+.div .t::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mute)}
+.div .t i{border-radius:4px}
+.div .t i.neg{background:var(--neg)}
+.note{font-size:14px;color:var(--mute);margin-top:10px}
+svg text{font-family:Barlow,sans-serif}
+.yrs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.yrs a{flex:none;scroll-snap-align:start;text-decoration:none;min-height:44px;min-width:56px;display:flex;align-items:center;justify-content:center;border-radius:8px;border:1px solid rgba(255,255,255,.3);color:#fff;font-weight:700}
+.yrs a[aria-current]{background:var(--flag);color:#13201a;border-color:var(--flag)}
+.aw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:24px}
+.aw div{border-top:2px solid rgba(255,255,255,.3);padding-top:10px}
+.aw small{display:block;color:#cfe3d8;font-size:14px}
+.aw b{font:700 24px/1.1 "Barlow Condensed",sans-serif;display:block}
+.aw a{text-decoration:none}.aw a:hover{text-decoration:underline}
+.aw .gold{border-top-color:var(--flag)}.aw .gold b{color:var(--flag)}
+.heat td{padding:0;border:0}.heat th{padding:4px 6px}
+.heat td div{min-width:44px;height:30px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin:1px;border-radius:4px}
+.rec{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.rec div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.rec small{color:var(--mute);font-size:14px;display:block}
+.rec b{display:block;font:700 26px/1.15 "Barlow Condensed",sans-serif;margin:2px 0 4px}
+.rec p{margin:0;font-size:15px}
+.mx td,.mx th{padding:0;border:0}
+.mx th{font-size:13px;padding:4px;vertical-align:bottom}
+.mx td div{width:46px;height:34px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;margin:1px;border-radius:4px}
+.mx th.rh{text-align:left;padding-right:10px;white-space:nowrap}
+.mx tr.sel th.rh{color:var(--turf2)}
+#tip{position:fixed;z-index:50;pointer-events:none;background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:8px;font-size:14px;line-height:1.35;max-width:240px;opacity:0;transition:opacity .1s}
+#tip.on{opacity:1}
+footer{background:var(--turf);color:#cfe3d8;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<div id="tip" role="tooltip"></div>
+<footer class="band"><div class="wrap"><span>Stop My Dynasty keeper league · seasons 2007–2025</span><span>Built from the league spreadsheet. Earnings for 2007–2009 are estimates.</span></div></footer>
+
+<script id="data" type="application/json">{"seasons":[{"y":2007,"c":"Mykas","notes":["This year for whatever reason, we had two separate playoffs, one for 1-4 and another for 5-8."],"fun":{},"pay":{},"t":[["Matt Hammer",1,3,9,5,1541.4,1475.5,400.0],["Mykas Degesys",2,1,11,3,1845.7,1230.4,370.0],["Jason McCarty",3,4,8,6,1609.2,1538.0,90.0],["Joe Moellering",4,2,9,5,1574.8,1482.7,80.0],["Josh Dworkin",5,6,7,7,1548.0,1510.6,0.0],["James Bacon",6,8,7,7,1424.7,1559.0,0.0],["Phil Somich",7,7,7,7,1525.8,1400.2,0.0],["Jeff Khoury",8,5,8,6,1457.2,1484.7,0.0],["Billy Anderson",9,9,6,8,1623.6,1575.6,0.0],["Aaron Gillespie",10,10,5,9,1205.9,1487.0,0.0],["Vytas Degesys",11,11,4,10,1416.8,1643.2,0.0],["Scott Weston",12,12,3,11,1241.5,1627.7,0.0]]},{"y":2008,"c":"Mykas","notes":[],"fun":{},"pay":{},"t":[["Josh Dworkin",1,6,8,6,1503.6,1455.3,400.0],["James Bacon",2,8,8,6,1413.1,1389.9,170.0],["Pete Hauck",3,7,8,6,1423.0,1400.0,90.0],["Andy Barringer",4,4,9,5,1499.1,1268.7,0.0],["Matt Hammer",5,2,10,4,1569.3,1271.0,80.0],["Phil Somich",6,1,11,3,1612.4,1311.5,200.0],["Adam Rutledge",7,5,9,5,1467.3,1427.3,0.0],["Joe Moellering",8,3,9,5,1554.0,1320.3,0.0],["Jeff Khoury",9,9,7,7,1328.0,1426.7,0.0],["Mykas Degesys",10,10,6,8,1529.3,1470.3,0.0],["Vytas Degesys",11,11,6,8,1275.8,1282.7,0.0],["Scott Weston",12,12,6,8,1210.9,1259.5,0.0],["Billy Anderson",13,13,5,9,1366.7,1584.1,0.0],["Dusty Rapp",14,14,5,9,1366.3,1526.1,0.0],["Jason McCarty",15,15,3,11,1144.4,1378.3,0.0],["Aaron Gillespie",16,16,2,12,972.8,1464.0,0.0]]},{"y":2009,"c":"Mykas","notes":[],"fun":{},"pay":{},"t":[["Mykas Degesys",1,2,9,4,1715.1,1358.0,480.0],["Jeff Khoury",2,4,9,4,1466.1,1327.0,170.0],["Billy Anderson",3,8,6,7,1483.9,1477.5,90.0],["Pete Hauck",4,3,9,4,1605.8,1444.3,0.0],["Phil Somich",5,5,7,6,1685.7,1524.4,0.0],["Vytas Degesys",6,7,6,7,1538.9,1581.4,0.0],["Joe Moellering",7,1,11,2,1655.0,1355.4,200.0],["James Bacon",8,6,7,6,1536.7,1547.7,0.0],["Jason McCarty",9,9,5,8,1393.1,1574.9,0.0],["Brendan Jordan",10,10,4,9,1491.0,1638.6,0.0],["Lee Tucker",11,11,3,10,1391.9,1676.2,0.0],["Matt Hammer",12,12,2,11,1082.9,1540.8,0.0]]},{"y":2010,"c":"Mykas","notes":["This is the first year of the keeper league.","First year that Steve joined the league."],"fun":{},"pay":{},"t":[["Jeff Khoury",1,1,10,3,1755.6,1457.1,550.0],["Steve Dee",2,6,7,6,1678.2,1533.3,225.0],["Josh Dworkin",3,2,10,3,1595.6,1429.1,225.0],["Scott Weston",4,5,8,5,1523.6,1435.2,0.0],["Billy Anderson",5,8,6,7,1462.0,1574.0,25.0],["Pete Hauck",6,7,6,7,1524.8,1472.0,50.0],["Mykas Degesys",7,3,8,5,1674.0,1545.1,50.0],["Brett Cahill",8,4,8,5,1600.0,1565.6,50.0],["Joe Moellering",9,9,5,8,1509.8,1776.1,0.0],["Jason McCarty",10,10,5,8,1361.3,1494.7,25.0],["Phil Somich",11,11,4,9,1391.9,1462.4,0.0],["James Bacon",12,12,1,12,1217.1,1549.3,0.0]]},{"y":2011,"c":"Jeff","notes":[],"fun":{},"pay":{},"t":[["Jeff Khoury",1,3,8,5,1516.2,1374.9,325.0],["Phil Somich",2,4,7,6,1525.0,1311.3,125.0],["Scott Weston",3,2,10,3,1602.7,1453.2,225.0],["Josh Dworkin",4,8,6,7,1281.8,1425.7,0.0],["Steve Dee",5,1,10,3,1709.8,1321.3,425.0],["Mykas Degesys",6,7,6,7,1533.7,1420.5,25.0],["Billy Anderson",7,6,7,6,1323.7,1390.5,75.0],["Brett Cahill",8,5,7,6,1379.7,1408.6,0.0],["James Bacon",9,9,5,8,1444.4,1487.9,0.0],["Joe Moellering",10,10,5,8,1340.5,1530.6,0.0],["Jason McCarty",11,11,4,9,1168.4,1411.2,0.0],["Pete Hauck",12,12,3,10,1188.3,1478.5,0.0]]},{"y":2012,"c":"Jeff","notes":[],"fun":{},"pay":{},"t":[["Steve Dee",1,5,7,6,1566.4,1435.7,350.0],["Joe Moellering",2,3,8,5,1518.1,1438.1,200.0],["Brett Cahill",3,7,7,6,1347.6,1411.3,50.0],["Pete Hauck",4,8,6,7,1470.9,1472.7,75.0],["James Bacon",5,1,9,4,1497.7,1357.3,300.0],["Jeff Khoury",6,6,7,6,1367.4,1327.2,25.0],["Phil Somich",7,2,9,4,1484.0,1269.0,175.0],["Mykas Degesys",8,4,8,5,1355.3,1320.2,25.0],["Josh Dworkin",9,9,6,7,1411.0,1442.9,0.0],["Scott Weston",10,10,5,8,1391.2,1512.7,0.0],["Jason McCarty",11,11,3,10,1284.5,1521.6,0.0],["Billy Anderson",12,12,3,10,1217.3,1402.9,0.0]]},{"y":2013,"c":"Jeff","notes":[],"fun":{"Best Game":"Phil Somich, week 13: 204.95 points","Worst Game":"Brett Cahill, week 4: 47.20 points","Longest win streak":"6 - Pete Hauck","Longest losing streak":"9 - Jason McCarty","Most weeks at #1":"7 - Pete Hauck","Most weeks at #12":"9 - Matt Hammer"},"pay":{},"t":[["Scott Weston",1,3,8,5,1684.6,1402.0,325.0],["Pete Hauck",2,1,9,4,1536.8,1332.3,400.0],["Jeff Khoury",3,4,8,5,1625.6,1458.2,75.0],["Billy Anderson",4,7,7,6,1306.7,1472.5,25.0],["Phil Somich",5,5,7,6,1663.2,1543.9,150.0],["Steve Dee",6,6,7,6,1445.7,1546.8,0.0],["Mykas Degesys",7,2,9,4,1524.6,1304.8,125.0],["Joe Moellering",8,8,6,7,1486.7,1412.3,50.0],["James Bacon",9,9,6,7,1396.8,1551.5,25.0],["Matt Hammer",10,10,4,9,1406.6,1480.1,25.0],["Brett Cahill",11,11,4,9,1197.6,1585.9,0.0],["Jason McCarty",12,12,3,10,1276.5,1461.0,0.0]]},{"y":2014,"c":"Jeff","notes":[],"fun":{"Best Game":"Jeff Khoury, week 13: 200.1 points","Worst Game":"Joe Moellering, week 6: 48.7 points","Longest win streak":"7 - Steve Dee","Longest losing streak":"8 - Matt Hammer","Most weeks at #1":"12 - Steve Dee","Most weeks at #12":"10 - Matt Hammer"},"pay":{"Weekly ($20 x 13)":260,"Regular Season 1":200.0,"Regular Season 2":50.0,"Playoff 1":400.0,"Playoff 2":200.0,"Playoff 3":90.0,"Total":1200,"Buy-in":100},"t":[["Steve Dee",1,1,10,3,1620.1,1449.6,620.0,95,48,0],["Jeff Khoury",2,2,9,4,1764.8,1430.4,330.0,105,38,0],["Phil Somich",3,5,7,6,1435.4,1443.8,110.0,67,76,0],["Scott Weston",4,6,7,6,1314.5,1352.0,0.0,54,89,0],["James Bacon",5,4,8,5,1496.1,1409.8,20.0,83,60,0],["Mykas Degesys",6,7,6,7,1499.2,1392.0,40.0,74,69,0],["Joe Moellering",7,3,8,5,1517.6,1432.0,20.0,89,53,1],["Brett Cahill",8,8,6,7,1403.5,1450.4,0.0,64,78,1],["Jason McCarty",9,9,6,7,1382.8,1422.4,0.0,67,76,0],["Billy Anderson",10,10,5,8,1480.9,1532.4,40.0,77,66,0],["Pete Hauck",11,11,5,8,1296.2,1522.5,0.0,50,93,0],["Matt Hammer",12,12,1,12,1220.7,1594.6,20.0,32,111,0]]},{"y":2015,"c":"Mykas","notes":[],"fun":{"Best Game":"Matt Hammer, week 3: 200.75 points","Worst Game":"Joe Moellering, week 10: 55.65 points","Longest win streak":"8 - Mykas Degesys","Longest losing streak":"8 - Pete Hauck","Most weeks at #1":"5 - Phil Somich","Most weeks at #12":"7 - Pete Hauck"},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":300.0,"Regular Season 2":75.0,"Playoff 1":700.0,"Playoff 2":300.0,"Playoff 3":100.0,"Total":1800,"Buy-in":150},"t":[["Steve Dee",1,1,10,3,1571.3,1365.6,1000.0,97,46,0],["Scott Weston",2,3,9,4,1624.5,1411.9,400.0,97,46,0],["Phil Somich",3,2,9,4,1756.8,1469.8,275.0,106,37,0],["Mykas Degesys",4,4,9,4,1311.5,1237.9,0.0,55,88,0],["Jason McCarty",5,7,6,7,1227.8,1437.1,0.0,51,91,1],["Brett Cahill",6,8,5,8,1454.5,1479.3,0.0,78,65,0],["Matt Hammer",7,5,7,6,1521.7,1455.7,75.0,76,66,1],["Billy Anderson",8,6,6,7,1325.5,1338.8,0.0,56,87,0],["Jeff Khoury",9,9,5,8,1397.8,1502.5,0.0,66,77,0],["Joe Moellering",10,10,5,8,1385.0,1522.1,25.0,66,77,0],["James Bacon",11,11,5,8,1344.0,1399.2,0.0,53,90,0],["Pete Hauck",12,12,2,11,1333.9,1634.5,25.0,56,87,0]]},{"y":2016,"c":"Mykas","notes":[],"fun":{"Best Game":"Joe Moellering, week 16: 187.85 points","Worst Game":"James Bacon, week 14: 49.20 points","Longest win streak":"5 - Steve Dee (6 including playoffs)","Longest losing streak":"8 - Matt Hammer","Most weeks at #1":"13 - Pete Hauck","Most weeks at #12":"11 - Matt Hammer"},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":350.0,"Regular Season 2":100.0,"Playoff 1":825.0,"Playoff 2":375.0,"Playoff 3":125.0,"Total":2100,"Buy-in":175},"t":[["Scott Weston",1,2,9,4,1590.95,1549.6,1075.0,90,53,0],["Jason McCarty",2,8,7,6,1254.9,1365.5,375.0,39,104,0],["Joe Moellering",3,3,8,5,1578.8,1481.35,150.0,93,50,0],["Steve Dee",4,4,8,5,1392.35,1413.05,25.0,70,73,0],["Pete Hauck",5,1,9,4,1620.55,1403.35,425.0,95,48,0],["Billy Anderson",6,6,7,6,1426.35,1412.95,0.0,70,73,0],["James Bacon",7,5,7,6,1574.7,1435.3,50.0,87,56,0],["Mykas Degesys",8,7,7,6,1425.8,1520.0,0.0,72,71,0],["Phil Somich",9,9,5,8,1431.55,1425.95,0.0,71,72,0],["Jeff Khoury",10,10,5,8,1338.25,1350.1,0.0,53,90,0],["Brett Cahill",11,11,4,9,1420.05,1411.15,0.0,67,76,0],["Matt Hammer",12,12,2,11,1325.45,1610.9,0.0,51,92,0]]},{"y":2017,"c":"Mykas","notes":[],"fun":{"Best Game":"Steve Dee, week 3: 180.25 points","Worst Game":"Jeff Khoury, week 6: 32.2 points","Longest win streak":"11 - Steve Dee, won the final 8 games of the regular season before going on to win the championship","Longest losing streak":"9 - Jeff Khoury","Most weeks at #1":"8 - Mykas Degesys","Most weeks at #12":"11 - Jeff Khoury"},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":350.0,"Regular Season 2":100.0,"Playoff 1":825.0,"Playoff 2":375.0,"Playoff 3":125.0,"Rivalry week ($25ea)":300,"Total":2400,"Buy-in":200},"t":[["Steve Dee",1,1,11,2,1703.25,1215.45,1350.0,108,35,0],["Pete Hauck",2,7,7,6,1369.25,1366.05,450.0,76,67,0],["Billy Anderson",3,4,8,5,1384.2,1295.6,250.0,75,67,1],["Matt Hammer",4,3,9,4,1441.1,1297.75,25.0,88,54,1],["Phil Somich",5,5,8,5,1372.45,1337.75,50.0,75,68,0],["Brett Cahill",6,6,7,6,1402.8,1338.95,0.0,76,67,0],["Mykas Degesys",7,2,10,3,1584.8,1430.0,225.0,105,38,0],["Jason McCarty",8,8,5,8,1126.65,1230.65,0.0,31,112,0],["Scott Weston",9,9,4,9,1338.6,1501.75,0.0,73,70,0],["James Bacon",10,10,4,9,1219.1,1344.95,0.0,49,94,0],["Joe Moellering",11,11,4,9,1213.2,1417.0,0.0,54,89,0],["Jeff Khoury",12,12,1,12,1107.0,1486.5,50.0,47,96,0]]},{"y":2018,"c":"Mykas","notes":[],"fun":{"Best Game":"Steve Dee, week 4: 181.15 points","Worst Game":"Jason McCarty, week 13: 66.4 points","Longest win streak":"6 - Matt Hammer","Longest losing streak":"4 - Billy Anderson (x2), James Bacon, Scott Weston","Most weeks at #1":"11 - Jeff Khoury, Pete Hauck","Most weeks at #12":"5 - Billy Anderson, Mykas Degesys"},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":350.0,"Regular Season 2":100.0,"Playoff 1":825.0,"Playoff 2":375.0,"Playoff 3":125.0,"Rivalry week ($25ea)":300,"Total":2400,"Buy-in":200},"t":[["Steve Dee",1,3,8,5,1740.35,1488.65,900.0,90,53,0],["Scott Weston",2,4,7,6,1643.8,1590.05,450.0,90,53,0],["Phil Somich",3,7,6,7,1578.05,1553.2,200.0,76,66,1],["Jeff Khoury",4,1,10,3,1692.95,1535.8,475.0,100,43,0],["Joe Moellering",5,6,7,6,1458.4,1452.6,0.0,61,82,0],["James Bacon",6,8,6,7,1496.2,1578.9,50.0,59,83,1],["Pete Hauck",7,5,7,6,1599.95,1583.75,125.0,83,60,0],["Matt Hammer",8,2,9,4,1616.7,1427.5,150.0,86,57,0],["Brett Cahill",9,9,6,7,1454.4,1517.85,0.0,53,90,0],["Jason McCarty",10,10,5,8,1384.95,1521.3,0.0,55,88,0],["Mykas Degesys",11,11,4,9,1352.5,1595.5,50.0,46,97,0],["Billy Anderson",12,12,3,10,1442.4,1602.1,0.0,58,85,0]]},{"y":2019,"c":"Jeff","notes":[],"fun":{"Best Game":"Mykas Degesys, week 5: 213.55 points","Worst Game":"Matt Hammer, week 11: 55.45 points","Longest win streak":"6 - Jason McCarty","Longest losing streak":"6 - Scott Weston","Most weeks at #1":"4 - Mykas Degesys","Most weeks at #12":"10 - Pete Hauck"},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":375.0,"Regular Season 2":200.0,"Playoff 1":1000.0,"Playoff 2":350.0,"Playoff 3":150.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Joe Moellering",1,7,7,6,1397.55,1360.95,1000.0],["Mykas Degesys",2,1,9,4,1657.65,1456.7,800.0],["Brett Cahill",3,3,8,5,1540.6,1558.9,175.0],["Steve Dee",4,5,7,6,1526.25,1424.4,75.0],["Phil Somich",5,8,6,7,1520.25,1520.65,0.0],["Billy Anderson",6,2,9,4,1565.5,1291.65,275.0],["James Bacon",7,6,7,6,1421.3,1357.85,25.0],["Jason McCarty",8,4,8,5,1497.5,1469.0,0.0],["Matt Hammer",9,9,6,7,1363.65,1473.7,25.0],["Jeff Khoury",10,10,4,9,1366.8,1476.1,0.0],["Scott Weston",11,11,4,9,1333.0,1596.45,25.0],["Pete Hauck",12,12,3,10,1411.15,1614.85,0.0]]},{"y":2020,"c":"Jeff","notes":[],"fun":{},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":200.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Scott Weston",1,3,8,5,1482.65,1318.25,1025.0],["Phil Somich",2,4,8,5,1468.05,1467.4,425.0],["Joe Moellering",3,2,9,4,1632.85,1551.9,400.0],["Mykas Degesys",4,1,10,3,1639.4,1422.1,325.0],["Jeff Khoury",5,5,6,7,1482.55,1452.55,50.0],["Steve Dee",6,7,6,7,1315.5,1405.8,0.0],["James Bacon",7,8,6,7,1278.4,1384.85,0.0],["Brett Cahill",8,6,6,7,1440.45,1408.6,75.0],["Jason McCarty",9,9,5,8,1587.2,1619.0,0.0],["Billy Anderson",10,10,5,8,1377.7,1440.8,0.0],["Matt Hammer",11,11,5,8,1337.95,1431.8,50.0],["Pete Hauck",12,12,4,9,1395.85,1535.5,50.0]]},{"y":2021,"c":"Mykas","notes":[],"fun":{},"pay":{"Weekly ($25 x 13)":325,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":200.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Phil Somich",1,4,7,6,1487.75,1493.7,1050.0],["Scott Weston",2,2,9,4,1569.45,1359.65,625.0],["Joe Moellering",3,3,7,6,1501.05,1370.4,250.0],["Brett Cahill",4,8,6,7,1348.2,1400.85,0.0],["Billy Anderson",5,5,7,6,1434.7,1414.35,0.0],["Pete Hauck",6,7,6,7,1392.95,1464.35,0.0],["James Bacon",7,1,9,4,1665.15,1396.3,375.0],["Jason McCarty",8,6,6,7,1407.6,1377.0,25.0],["Matt Hammer",9,9,6,7,1306.1,1399.25,25.0],["Mykas Degesys",10,10,5,8,1423.85,1536.0,0.0],["Jeff Khoury",11,11,5,8,1351.8,1486.0,0.0],["Steve Dee",12,12,5,8,1329.2,1519.95,50.0]]},{"y":2022,"c":"Technically Steve, but more of a free for all","notes":[],"fun":{},"pay":{"Weekly ($25 x 14)":350,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":175.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Mykas Degesys",1,8,6,8,1652.2,1648.05,1050.0],["Brett Cahill",2,7,7,7,1691.3,1724.05,400.0],["Scott Weston",3,3,9,5,1562.4,1579.2,175.0],["Steve Dee",4,5,8,6,1628.05,1593.6,50.0],["Jason McCarty",5,4,8,6,1662.7,1567.15,25.0],["Jeff Khoury",6,6,7,7,1768.05,1701.5,50.0],["Pat McMahon",7,2,11,3,1654.55,1396.7,200.0],["Pete Hauck",8,1,12,2,1597.2,1415.4,325.0],["Phil Somich",9,9,6,9,1668.6,1501.05,50.0],["James Bacon",10,10,5,9,1449.4,1677.55,25.0],["Joe Moellering",11,11,4,10,1523.45,1775.5,50.0],["Billy Anderson",12,12,2,12,1499.95,1778.1,0.0]]},{"y":2023,"c":"Billy","notes":[],"fun":{},"pay":{"Weekly ($25 x 14)":350,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":175.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Billy Anderson",1,7,7,7,1629.9,1541.85,1025.0,78,76,0],["Jeff Khoury",2,8,6,8,1547.15,1614.3,400.0,64,90,0],["Scott Weston",3,5,7,7,1681.2,1594.7,200.0,78,76,0],["Pat McMahon",4,6,7,7,1670.05,1508.6,0.0,82,71,1],["James Bacon",5,4,8,6,1646.8,1678.7,50.0,81,73,0],["Jason McCarty",6,2,10,4,1627.8,1493.45,225.0,82,72,0],["Phil Somich",7,1,10,4,1750.3,1628.55,375.0,98,56,0],["Pete Hauck",8,3,8,6,1682.8,1680.25,25.0,85,69,0],["Brett Cahill",9,9,6,8,1503.1,1721.6,0.0,63,91,0],["Mykas Degesys",10,10,5,9,1700.05,1751.75,50.0,86,68,0],["Steve Dee",11,11,5,9,1588.1,1747.5,25.0,71,82,1],["Joe Moellering",12,12,5,9,1498.1,1564.1,25.0,55,99,0]]},{"y":2024,"c":"Joe","notes":[],"fun":{},"pay":{"Weekly ($25 x 14)":350,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":175.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Mykas Degesys",1,3,9,5,1745.75,1673.55,1050.0],["Phil Somich",2,5,8,6,1738.15,1750.9,400.0],["Billy Anderson",3,8,7,7,1592.75,1655.7,225.0],["Scott Weston",4,2,9,5,1769.4,1660.3,200.0],["Steve Dee",5,4,8,6,1929.5,1679.65,75.0],["Joe Moellering",6,6,8,6,1649.7,1621.6,0.0],["Jeff Khoury",7,1,10,4,1679.4,1569.8,350.0],["Pete Hauck",8,7,7,7,1650.7,1586.8,50.0],["Brett Cahill",9,9,6,8,1625.8,1636.45,0.0],["Jason McCarty",10,10,5,9,1597.2,1694.95,0.0],["James Bacon",11,11,4,10,1571.15,1756.65,50.0],["Rob Clark",12,12,3,11,1370.25,1633.4,0.0]]},{"y":2025,"c":"Joe","notes":[],"fun":{"Best Game":"Steve - Week 7 with 198.6","Worst Game":"Joe - Week 9 with 52.59","Longest win streak":"8 Jeff - weeks 4-11","Longest losing streak":"5 - Bacon (weeks 1-5), Cahill (weeks 3-7)"},"pay":{"Weekly ($25 x 14)":350,"Regular Season 1":300.0,"Regular Season 2":150.0,"Playoff 1":1025.0,"Playoff 2":400.0,"Playoff 3":175.0,"Sacko credit":0.0,"Total":2400,"Buy-in":200},"t":[["Billy Anderson",1,5,7,7,1691.6,1610.2,1050.0],["Jeff Khoury",2,2,10,4,1802.05,1651.85,650.0],["Steve Dee",3,1,10,4,1877.5,1617.5,575.0],["Mykas Degesys",4,3,10,4,1708.2,1625.1,25.0],["Jason McCarty",5,8,6,8,1574.5,1719.9,0.0],["Pete Hauck",6,7,7,7,1524.0,1582.25,0.0],["Rob Clark",7,4,7,7,1704.2,1745.55,0.0],["Joe Moellering",8,6,7,7,1593.85,1650.75,25.0],["James Bacon",9,9,6,8,1454.8,1522.8,0.0],["Phil Somich",10,10,5,9,1695.8,1686.85,25.0],["Scott Weston",11,11,5,9,1616.5,1641.2,0.0],["Brett Cahill",12,12,4,10,1496.5,1685.55,50.0]]}],"weekly":{"2017":{"sc":{"Jeff Khoury":[89.05,56.95,85.45,123.85,98.25,32.2,115.7,71.1,48.55,113.05,74.75,87.25,110.85],"Brett Cahill":[102.15,118.6,106.95,129.4,81.5,120.05,76.85,98.9,131.85,85.3,126.5,135.7,89.05],"Matt Hammer":[104.35,89.7,116.6,130.0,131.5,98.8,101.55,122.75,108.95,95.2,95.15,114.6,131.95],"James Bacon":[91.6,94.45,68.6,80.4,120.9,92.0,93.2,93.85,82.15,95.1,123.0,88.25,95.6],"Scott Weston":[97.55,135.45,60.35,89.8,95.95,79.6,117.5,85.65,121.65,96.5,134.55,99.65,124.4],"Mykas Degesys":[148.75,138.75,143.7,104.05,101.35,104.05,127.25,131.95,87.95,110.15,159.2,138.85,88.8],"Billy Anderson":[96.2,89.7,131.05,96.4,84.4,158.55,62.6,136.75,115.15,126.55,130.7,71.0,85.15],"Steve Dee":[72.7,109.8,180.25,118.65,72.2,146.95,149.4,131.9,151.05,124.9,149.5,139.5,156.45],"Joe Moellering":[100.7,72.6,84.3,85.05,89.5,109.35,92.85,113.75,83.7,121.7,82.95,97.0,79.75],"Phil Somich":[127.7,101.95,91.15,79.15,86.6,91.8,103.5,117.0,99.85,117.95,112.8,124.35,118.65],"Jason McCarty":[82.25,66.0,84.1,72.5,83.4,90.2,111.35,102.6,104.45,78.65,77.85,84.55,88.75],"Pete Hauck":[109.3,117.95,107.35,128.1,158.15,128.9,108.4,111.75,72.15,110.4,59.35,66.45,92.0]},"sch":{"Jeff Khoury":["Joe Moellering","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Pete Hauck","James Bacon","Scott Weston","Billy Anderson","Phil Somich","Matt Hammer"],"Brett Cahill":["Mykas Degesys","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Steve Dee","Joe Moellering","Phil Somich","Jason McCarty","Scott Weston","Pete Hauck"],"Matt Hammer":["Scott Weston","Jeff Khoury","Billy Anderson","Phil Somich","Joe Moellering","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Steve Dee","Pete Hauck","James Bacon","Jeff Khoury"],"James Bacon":["Billy Anderson","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Pete Hauck","Joe Moellering","Jeff Khoury","Pete Hauck","Phil Somich","Matt Hammer","Steve Dee"],"Scott Weston":["Matt Hammer","Mykas Degesys","Jason McCarty","Joe Moellering","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Jeff Khoury","Steve Dee","Brett Cahill","Mykas Degesys"],"Mykas Degesys":["Brett Cahill","Scott Weston","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Steve Dee","Jason McCarty","Joe Moellering","Jason McCarty","Scott Weston"],"Billy Anderson":["James Bacon","Phil Somich","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Pete Hauck","Joe Moellering","Jeff Khoury","Joe Moellering","Phil Somich"],"Steve Dee":["Jason McCarty","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Joe Moellering","Brett Cahill","Mykas Degesys","Matt Hammer","Scott Weston","Pete Hauck","James Bacon"],"Joe Moellering":["Jeff Khoury","Jason McCarty","Phil Somich","Scott Weston","Matt Hammer","Pete Hauck","Steve Dee","James Bacon","Brett Cahill","Billy Anderson","Mykas Degesys","Billy Anderson","Jason McCarty"],"Phil Somich":["Pete Hauck","Billy Anderson","Joe Moellering","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Brett Cahill","James Bacon","Jeff Khoury","Billy Anderson"],"Jason McCarty":["Steve Dee","Joe Moellering","Scott Weston","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Mykas Degesys","Brett Cahill","Mykas Degesys","Joe Moellering"],"Pete Hauck":["Phil Somich","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Joe Moellering","James Bacon","Jeff Khoury","Billy Anderson","James Bacon","Matt Hammer","Steve Dee","Brett Cahill"]}},"2018":{"sc":{"Jeff Khoury":[124.15,136.9,90.25,131.0,146.15,145.3,119.85,130.5,145.8,138.6,109.65,132.85,141.95],"Brett Cahill":[119.15,111.85,129.6,122.65,111.1,113.45,89.05,140.15,83.85,104.45,108.15,112.7,108.25],"Matt Hammer":[144.0,131.05,111.6,133.2,115.15,129.35,115.45,115.15,107.6,141.9,149.3,137.5,85.45],"James Bacon":[101.85,96.8,126.65,112.7,94.0,102.45,118.0,131.0,86.35,147.6,143.8,117.3,117.7],"Scott Weston":[112.4,162.0,129.8,131.7,106.15,140.7,154.6,145.55,118.65,88.55,120.9,110.85,121.95],"Mykas Degesys":[98.75,82.8,95.4,135.85,102.75,108.75,117.65,82.7,94.15,152.8,85.1,119.5,76.3],"Billy Anderson":[105.5,125.1,108.2,133.4,115.65,82.15,129.6,124.3,122.2,82.95,97.25,101.15,114.95],"Steve Dee":[122.2,93.0,126.05,181.15,98.65,140.45,153.6,127.65,165.55,137.7,164.15,130.25,99.95],"Joe Moellering":[125.3,99.4,120.05,127.2,120.7,106.15,100.45,92.9,113.85,130.15,116.7,116.0,89.55],"Phil Somich":[122.45,131.3,95.35,123.65,112.5,95.35,89.8,131.0,134.75,129.9,137.15,145.9,128.95],"Jason McCarty":[102.75,122.25,80.85,134.9,121.15,126.85,102.1,139.05,94.0,100.65,74.25,119.75,66.4],"Pete Hauck":[146.25,136.55,143.8,105.85,143.95,122.95,98.0,81.5,100.0,167.25,129.55,142.15,82.15]},"sch":{"Jeff Khoury":["Phil Somich","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Pete Hauck","James Bacon","Joe Moellering","Billy Anderson","Phil Somich","Brett Cahill"],"Brett Cahill":["Mykas Degesys","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Steve Dee","Joe Moellering","Phil Somich","Jason McCarty","Scott Weston","Jeff Khoury"],"Matt Hammer":["James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Joe Moellering","Scott Weston","Brett Cahill","Mykas Degesys","Jason McCarty","Billy Anderson","Pete Hauck","James Bacon","Steve Dee"],"James Bacon":["Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Steve Dee","Pete Hauck","Joe Moellering","Jeff Khoury","Scott Weston","Phil Somich","Matt Hammer","Billy Anderson"],"Scott Weston":["Pete Hauck","Mykas Degesys","Jason McCarty","Joe Moellering","Pete Hauck","Matt Hammer","Jeff Khoury","Billy Anderson","Phil Somich","James Bacon","Steve Dee","Brett Cahill","Mykas Degesys"],"Mykas Degesys":["Brett Cahill","Scott Weston","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Steve Dee","Jason McCarty","Joe Moellering","Jason McCarty","Scott Weston"],"Billy Anderson":["Joe Moellering","Phil Somich","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Pete Hauck","Matt Hammer","Jeff Khoury","Joe Moellering","James Bacon"],"Steve Dee":["Jason McCarty","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","James Bacon","Joe Moellering","Brett Cahill","Mykas Degesys","Pete Hauck","Scott Weston","Pete Hauck","Matt Hammer"],"Joe Moellering":["Billy Anderson","Jason McCarty","Phil Somich","Scott Weston","Matt Hammer","Pete Hauck","Steve Dee","James Bacon","Brett Cahill","Jeff Khoury","Mykas Degesys","Billy Anderson","Jason McCarty"],"Phil Somich":["Jeff Khoury","Billy Anderson","Joe Moellering","Matt Hammer","Steve Dee","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Brett Cahill","James Bacon","Jeff Khoury","Pete Hauck"],"Jason McCarty":["Steve Dee","Joe Moellering","Scott Weston","Pete Hauck","James Bacon","Jeff Khoury","Billy Anderson","Phil Somich","Matt Hammer","Mykas Degesys","Brett Cahill","Mykas Degesys","Joe Moellering"],"Pete Hauck":["Scott Weston","Brett Cahill","Mykas Degesys","Jason McCarty","Scott Weston","Joe Moellering","James Bacon","Jeff Khoury","Billy Anderson","Steve Dee","Matt Hammer","Steve Dee","Phil Somich"]}},"2023":{"sc":{"Jeff Khoury":[73.9,122.1,152.3,109.1,120.95,107.85,99.15,113.3,121.7,103.85,78.25,127.95,121.9,94.85],"Brett Cahill":[117.15,137.8,143.55,131.1,89.7,80.75,96.15,114.95,105.95,134.5,79.4,99.1,71.05,101.95],"Pat McMahon":[120.5,114.7,108.95,157.25,147.45,90.4,107.05,139.35,117.55,131.3,113.1,144.4,93.0,85.05],"James Bacon":[84.05,151.45,111.55,55.8,85.75,128.0,94.8,82.9,132.4,158.0,140.85,129.75,124.35,167.15],"Scott Weston":[110.7,125.95,136.55,124.2,103.6,120.7,137.2,133.4,99.25,118.25,103.25,118.35,173.3,76.5],"Mykas Degesys":[79.5,111.35,98.15,162.65,118.95,91.3,116.45,139.55,117.95,108.0,111.8,174.65,154.0,115.75],"Billy Anderson":[94.55,135.05,117.35,128.75,103.1,126.25,135.45,128.6,109.6,124.15,104.7,101.25,95.0,126.1],"Steve Dee":[71.65,107.45,116.5,85.0,110.5,115.35,149.75,125.15,117.55,113.35,141.3,137.35,95.7,101.5],"Joe Moellering":[102.25,101.5,125.0,88.95,63.8,88.55,108.4,109.7,92.9,132.15,155.0,110.7,137.0,82.2],"Phil Somich":[114.8,155.55,169.8,89.15,109.95,144.0,131.5,103.3,104.85,140.6,118.75,155.0,95.3,117.75],"Jason McCarty":[133.1,94.45,117.6,128.25,119.2,121.1,95.35,154.3,133.3,73.2,108.95,91.2,156.0,101.8],"Pete Hauck":[132.1,106.75,78.35,134.05,150.15,116.3,121.45,153.95,116.9,109.55,105.95,94.35,126.2,136.75]},"sch":{"Jeff Khoury":["Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Phil Somich","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston"],"Brett Cahill":["James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Phil Somich","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Joe Moellering"],"Pat McMahon":["Pete Hauck","Phil Somich","Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Phil Somich","Jason McCarty"],"James Bacon":["Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","Phil Somich","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck"],"Scott Weston":["Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Phil Somich","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury"],"Mykas Degesys":["Phil Somich","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Phil Somich","Steve Dee","Billy Anderson"],"Billy Anderson":["Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Phil Somich","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys"],"Steve Dee":["Joe Moellering","Mykas Degesys","Phil Somich","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Phil Somich"],"Joe Moellering":["Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Phil Somich","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill"],"Phil Somich":["Mykas Degesys","Pat McMahon","Steve Dee","Jason McCarty","Billy Anderson","James Bacon","Brett Cahill","Scott Weston","Jeff Khoury","Joe Moellering","Pete Hauck","Mykas Degesys","Pat McMahon","Steve Dee"],"Jason McCarty":["Jeff Khoury","Pete Hauck","Pat McMahon","Phil Somich","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Pete Hauck","Pat McMahon"],"Pete Hauck":["Pat McMahon","Jason McCarty","James Bacon","Scott Weston","Joe Moellering","Mykas Degesys","Steve Dee","Billy Anderson","Brett Cahill","Jeff Khoury","Phil Somich","Pat McMahon","Jason McCarty","James Bacon"]}}},"h2h":{"Phil Somich":{"Steve Dee":3,"Scott Weston":1,"Mykas Degesys":1,"Matt Hammer":3,"Brett Cahill":4,"Jeff Khoury":6,"Joe Moellering":4,"James Bacon":2,"Billy Anderson":5,"Jason McCarty":4,"Pete Hauck":4},"Steve Dee":{"Phil Somich":4,"Scott Weston":4,"Mykas Degesys":7,"Matt Hammer":6,"Brett Cahill":5,"Jeff Khoury":4,"Joe Moellering":3,"James Bacon":5,"Billy Anderson":6,"Jason McCarty":4,"Pete Hauck":5},"Scott Weston":{"Phil Somich":5,"Steve Dee":3,"Mykas Degesys":4,"Matt Hammer":3,"Brett Cahill":4,"Jeff Khoury":3,"Joe Moellering":5,"James Bacon":4,"Billy Anderson":3,"Jason McCarty":5,"Pete Hauck":3},"Mykas Degesys":{"Phil Somich":4,"Steve Dee":1,"Scott Weston":3,"Matt Hammer":8,"Brett Cahill":5,"Jeff Khoury":3,"Joe Moellering":4,"James Bacon":3,"Billy Anderson":2,"Jason McCarty":5,"Pete Hauck":4},"Matt Hammer":{"Phil Somich":3,"Steve Dee":0,"Scott Weston":2,"Mykas Degesys":0,"Brett Cahill":5,"Jeff Khoury":4,"Joe Moellering":3,"James Bacon":1,"Billy Anderson":1,"Jason McCarty":3,"Pete Hauck":2},"Brett Cahill":{"Phil Somich":3,"Steve Dee":1,"Scott Weston":2,"Mykas Degesys":1,"Matt Hammer":2,"Jeff Khoury":1,"Joe Moellering":5,"James Bacon":2,"Billy Anderson":3,"Jason McCarty":4,"Pete Hauck":2},"Jeff Khoury":{"Phil Somich":1,"Steve Dee":1,"Scott Weston":4,"Mykas Degesys":2,"Matt Hammer":2,"Brett Cahill":4,"Joe Moellering":2,"James Bacon":5,"Billy Anderson":2,"Jason McCarty":1,"Pete Hauck":4},"Joe Moellering":{"Phil Somich":2,"Steve Dee":3,"Scott Weston":3,"Mykas Degesys":1,"Matt Hammer":2,"Brett Cahill":2,"Jeff Khoury":4,"James Bacon":4,"Billy Anderson":6,"Jason McCarty":5,"Pete Hauck":1},"James Bacon":{"Phil Somich":3,"Steve Dee":2,"Scott Weston":3,"Mykas Degesys":3,"Matt Hammer":4,"Brett Cahill":3,"Jeff Khoury":1,"Joe Moellering":2,"Billy Anderson":1,"Jason McCarty":6,"Pete Hauck":2},"Billy Anderson":{"Phil Somich":2,"Steve Dee":1,"Scott Weston":4,"Mykas Degesys":3,"Matt Hammer":5,"Brett Cahill":3,"Jeff Khoury":4,"Joe Moellering":2,"James Bacon":4,"Jason McCarty":2,"Pete Hauck":4},"Jason McCarty":{"Phil Somich":2,"Steve Dee":4,"Scott Weston":1,"Mykas Degesys":2,"Matt Hammer":4,"Brett Cahill":1,"Jeff Khoury":6,"Joe Moellering":1,"James Bacon":1,"Billy Anderson":3,"Pete Hauck":4},"Pete Hauck":{"Phil Somich":2,"Steve Dee":2,"Scott Weston":2,"Mykas Degesys":3,"Matt Hammer":5,"Brett Cahill":5,"Jeff Khoury":1,"Joe Moellering":4,"James Bacon":5,"Billy Anderson":3,"Jason McCarty":2}},"start":{"0-2":0.5238095238,"0-3":0.4285714286,"0-4":0.25,"0-5":0},"fun":{"Best Season":"12 wins (expanded season): Pete Hauck 2022, 11 wins prior to that: Mykas 2007, Phil 2008, Joe 2009, Steve 2017","Worst Season":"James Bacon, 2010, Jeff Khoury 2017 - Final record: 1-12","Best Game":"Mykas Degesys, week 5 of the 2019 season: 213.55 points","Worst Game":"Jeff Khoury, week 6 of the 2017 season: 32.2 points","Biggest Playoff Comeback":"Joe Moellering finished 2019 regular season in 7th place and knocked off 1, 2, and 3 seeds en route to his first Championship, Mykas Degesys entering playoffs in 8th place using 5 different QBs the final 5 weeks of the season/playoffs and taking him the ship (sorry guys, had to include that)","Longest win streak":"11 - Steve Dee, won the final 8 games of the 2017 regular season before going on to win the championship","Longest losing streak":"9 - Jason McCarty, Weeks 3-11 of 2013 season (streak broken in week 12 win over Khoury), Jeff Khoury Weeks 1-9 of 2017 season (streak broken in rivarly week 10 win over Weston)","Most weeks at #1":"13 - Pete Hauck, 2016 season","Most weeks at #12":"11 - Matt Hammer 2016 season (beating his own previous records of 10 weeks in 2014 season and 9 weeks in 2013 season), Jeff Khoury 2017 season"}}</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent);
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
+const NICK={'Scott Weston':'Weston','James Bacon':'Bacon','Brett Cahill':'Cahill','Matt Hammer':'Hammer','Mykas Degesys':'Mykas','Vytas Degesys':'Vytas'};
+const nick=n=>NICK[n]||n.split(' ')[0];
+const money=v=>(v<0?'−$':'$')+Math.abs(Math.round(v)).toLocaleString('en-US');
+const pct=v=>v.toFixed(3).replace(/^0/,'');
+const one=v=>v.toFixed(1);
+const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+const plural=(n,w)=>n+' '+w+(n==1?'':'s');
+const listYears=a=>a.length?a.join(', '):'—';
+const mlink=n=>`<a href="#m-${slug(n)}">${esc(n)}</a>`;
+const ylink=y=>`<a href="#s-${y}">${y}</a>`;
+
+/* ---------- build model ---------- */
+const S=D.seasons.sort((a,b)=>a.y-b.y);
+const YEARS=S.map(s=>s.y), LASTY=YEARS[YEARS.length-1];
+const SY={};
+for(const s of S){
+  SY[s.y]=s;
+  s.n=s.t.length;
+  s.avg=s.t.reduce((a,r)=>a+r[5],0)/s.n;
+  s.rows=s.t.map(r=>({name:r[0],y:s.y,final:r[1],reg:r[2],w:r[3],l:r[4],pf:r[5],pa:r[6],earn:r[7]||0,ap:r.length>8?r.slice(8,11):null,n:s.n}));
+  for(const r of s.rows){
+    r.g=r.w+r.l;r.wp=r.w/r.g;r.idx=r.pf/s.avg-1;r.pp=r.final<=8;r.ppg=r.pf/r.g;r.diff=r.pf-r.pa;
+    if(r.ap){const tot=r.ap[0]+r.ap[1]+r.ap[2];r.apPct=(r.ap[0]+r.ap[2]/2)/tot;r.xw=r.apPct*r.g;r.luck=r.w-r.xw;}
+  }
+  [...s.rows].sort((a,b)=>b.pf-a.pf).forEach((r,i)=>r.pfRank=i+1);
+  [...s.rows].sort((a,b)=>b.pa-a.pa).forEach((r,i)=>r.paRank=i+1);
+  const f=k=>s.rows.find(r=>r.final==k);
+  s.champ=f(1);s.second=f(2);s.third=f(3);s.last=f(s.n);
+  s.top=s.rows.find(r=>r.reg==1);s.scorer=s.rows.find(r=>r.pfRank==1);
+  s.buy=s.pay&&s.pay['Buy-in']||null;
+  s.pot=s.rows.reduce((a,r)=>a+r.earn,0);
+}
+const ALL=S.flatMap(s=>s.rows);
+const byName={};for(const r of ALL)(byName[r.name]??=[]).push(r);
+const COMM_NAMES=['Mykas','Jeff','Steve','Billy','Joe'];
+const commOf=s=>{const c=s.c||'';return COMM_NAMES.find(n=>c.includes(n))||c};
+const runs=(rs,test)=>{let best=0,cur=0,prev=null,bestEnd=null;for(const r of rs){if(prev!==null&&r.y!==prev+1)cur=0;cur=test(r)?cur+1:0;if(cur>best){best=cur;bestEnd=r.y}prev=r.y}return{len:best,end:bestEnd}};
+const M=Object.entries(byName).map(([name,rs])=>{
+  rs.sort((a,b)=>a.y-b.y);
+  const sum=k=>rs.reduce((a,r)=>a+r[k],0);
+  const yrs=f=>rs.filter(f).map(r=>r.y);
+  const w=sum('w'),l=sum('l');
+  const titles=yrs(r=>r.final==1);
+  const m={name,rs,n:rs.length,first:rs[0].y,last:rs[rs.length-1].y,active:rs[rs.length-1].y==LASTY,w,l,wp:w/(w+l),
+    titles,seconds:yrs(r=>r.final==2),thirds:yrs(r=>r.final==3),finals:yrs(r=>r.final<=2),
+    playoffs:rs.filter(r=>r.pp).length,seeds1:yrs(r=>r.reg==1),crowns:yrs(r=>r.pfRank==1),lasts:yrs(r=>r.final==r.n),
+    ten:yrs(r=>r.w>=10),earn:sum('earn'),avgF:sum('final')/rs.length,avgR:sum('reg')/rs.length,
+    idx:sum('idx')/rs.length,ppg:sum('pf')/sum('g'),pag:sum('pa')/sum('g'),
+    pStreak:runs(rs,r=>r.pp),mStreak:runs(rs,r=>!r.pp),
+    net14:rs.filter(r=>SY[r.y].buy).reduce((a,r)=>a+r.earn-SY[r.y].buy,0),
+    n14:rs.filter(r=>SY[r.y].buy).length,
+    comm:S.filter(s=>commOf(s)==nick(name)).map(s=>s.y)};
+  m.best=[...rs].sort((a,b)=>a.final-b.final||b.wp-a.wp)[0];
+  m.bestRec=[...rs].sort((a,b)=>b.wp-a.wp||a.final-b.final)[0];
+  m.worstRec=[...rs].sort((a,b)=>a.wp-b.wp||b.final-a.final)[0];
+  m.drought=m.titles.length?LASTY-m.titles[m.titles.length-1]:null;
+  const lk=rs.filter(r=>r.ap);m.luck=lk.length?lk.reduce((a,r)=>a+r.luck,0):null;m.luckN=lk.length;
+  return m;
+});
+const MN={};for(const m of M)MN[slug(m.name)]=m;
+const CORE=M.filter(m=>m.n>=2).sort((a,b)=>b.titles.length-a.titles.length||b.earn-a.earn);
+const ALUM=M.filter(m=>m.n<2||(!m.active&&m.n<2)).sort((a,b)=>a.first-b.first);
+const rankSort=(a,b)=>b.titles.length-a.titles.length||b.wp-a.wp;
+const ACTIVE=M.filter(m=>m.active).sort(rankSort);
+const FORMER=M.filter(m=>!m.active).sort(rankSort);
+const PAYL=k=>{const m={'Regular Season 1':'#1 seed','Regular Season 2':'#2 seed','Playoff 1':'Champion','Playoff 2':'Runner-up','Playoff 3':'Third place','Sacko credit':'Sacko credit'};return m[k]||(k.startsWith('Weekly')?'Weekly high score':k.startsWith('Rivalry')?'Rivalry week':k)};
+const fcls=r=>r.final==1?'f1':r.final==r.n?'f5':r.final<=3?'f2':r.pp?'f3':'f4';
+
+/* ---------- tooltip ---------- */
+const tip=document.getElementById('tip');
+const showTip=(el,x,y)=>{tip.innerHTML=el.dataset.tip;tip.classList.add('on');const w=tip.offsetWidth,h=tip.offsetHeight;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+14))+'px';tip.style.top=(y-h-12<8?y+18:y-h-12)+'px'};
+document.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const el=e.target.closest('[data-tip]');if(el)showTip(el,e.clientX,e.clientY);else tip.classList.remove('on')});
+document.addEventListener('pointerdown',e=>{if(e.pointerType!='touch')return;const el=e.target.closest('[data-tip]');if(el&&!el.closest('a'))showTip(el,e.clientX,e.clientY);else tip.classList.remove('on')});
+document.addEventListener('focusin',e=>{const el=e.target.closest('[data-tip]');if(el){const b=el.getBoundingClientRect();showTip(el,b.left+b.width/2,b.top)}});
+document.addEventListener('focusout',()=>tip.classList.remove('on'));
+addEventListener('scroll',()=>tip.classList.remove('on'),{passive:true});
+
+/* ---------- shared pieces ---------- */
+const rowTip=r=>esc(`${r.name} · ${r.y}`)+`<br>Finished ${ord(r.final)} of ${r.n} · seed ${r.reg}<br>${r.w}-${r.l} · ${r.pf.toFixed(1)} pts${r.earn?' · '+money(r.earn):''}`;
+const bars=(items,{max,fmt=v=>v,gold}={})=>{const mx=max??Math.max(...items.map(i=>i.v),1);return `<div class="bars">${items.map(i=>`<div class="br" data-tip="${esc(i.tip||'')}"><span class="k">${i.k}</span><span class="t"><i class="${gold&&gold(i)?'gold':''}" style="width:${Math.max(0,i.v)/mx*100}%"></i></span><span class="v">${i.lbl??fmt(i.v)}</span></div>`).join('')}</div>`};
+const dbars=(items,fmt)=>{const mx=Math.max(...items.map(i=>Math.abs(i.v)),0.0001);return `<div class="bars div">${items.map(i=>{const w=Math.abs(i.v)/mx*50;return `<div class="br" data-tip="${esc(i.tip||'')}"><span class="k">${i.k}</span><span class="t"><i class="${i.v<0?'neg':''}" style="left:${i.v<0?50-w:50}%;width:${w}%"></i></span><span class="v">${i.lbl??fmt(i.v)}</span></div>`}).join('')}</div>`};
+const sortable=(id,cols,rows,init)=>{
+  const st={k:init,dir:-1};
+  const draw=()=>{
+    const c=cols.find(c=>c.k==st.k);
+    const rs=[...rows].sort((a,b)=>{const x=c.s(a),y=c.s(b);return (x<y?-1:x>y?1:0)*st.dir});
+    const t=document.getElementById(id);
+    t.innerHTML=`<thead><tr>${cols.map(c=>`<th class="${c.l?'l':''}" ${c.k==st.k?`aria-sort="${st.dir<0?'descending':'ascending'}"`:''}><button data-k="${c.k}">${c.h}</button></th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr>${cols.map(c=>`<td class="${c.l?'l':''}">${c.f(r)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+    t.querySelectorAll('th button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;if(st.k==k)st.dir*=-1;else{st.k=k;st.dir=cols.find(c=>c.k==k).asc?1:-1}draw()});
+  };
+  draw();
+};
+let ro=null;const drawers=[];
+const observe=(el,fn)=>{drawers.push([el,fn]);ro.observe(el)};
+ro=new ResizeObserver(es=>{for(const e of es){const d=drawers.find(x=>x[0]===e.target);if(d)d[1](e.target)}});
+
+/* ---------- facts ---------- */
+const champSeeds=S.map(s=>s.champ.reg);
+const nChamps=new Set(S.map(s=>s.champ.name)).size;
+const totalPaid=ALL.reduce((a,r)=>a+r.earn,0);
+const top=CORE[0];
+const reigning=SY[LASTY].champ;
+
+/* ---------- HOME ---------- */
+function home(){
+  const banners=[...S].reverse().map(s=>`<a class="ban" href="#s-${s.y}" data-tip="${esc(s.y+' champion: '+s.champ.name)}<br>${s.champ.w}-${s.champ.l}, seed ${s.champ.reg}"><b>${s.y}</b><i>${esc(nick(s.champ.name))}</i></a>`).join('');
+  const others=CORE.filter(m=>m!==top).map(m=>m.titles.length);
+  app.innerHTML=`
+  <section class="hero band"><div class="wrap hw">
+    <div>
+      <h1>Stop My Dynasty</h1>
+      <p>Nineteen seasons of a twelve-team keeper league, from the 2007 draft to ${esc(reigning.name)}’s ${LASTY} title. Every banner below is a champion; tap one to open that season.</p>
+    </div>
+    <div class="banners" aria-label="Championship banners">${banners}</div>
+  </div>
+  <div class="wrap kf">
+    <div><b>${S.length}</b>seasons played since ${YEARS[0]}</div>
+    <div><b>${nChamps}</b>different champions</div>
+    <div><b><em>${top.titles.length}</em></b>titles for ${esc(top.name)}, the most of anyone</div>
+    <div><b>${money(totalPaid)}</b>paid out in winnings</div>
+    <div><b>${champSeeds.filter(x=>x==1).length} of ${S.length}</b>titles won by the #1 seed</div>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>${esc(top.name)} has ${top.titles.length} titles; no one else has more than ${Math.max(...others)}</h2>
+    <p class="lede">Every manager’s final finish, every season. Hover or tap a square for the record; tap a name for the full career, a year for the season.</p>
+    <div class="grid-key">
+      <span><i class="f1"></i>Champion</span><span><i class="f2"></i>2nd or 3rd</span><span><i class="f3"></i>Other playoff finish (4th–8th)</span><span><i class="f4"></i>Missed playoffs</span><span><i class="f5"></i>Sacko (last place)</span>
+    </div>
+    <p class="hint">Swipe sideways to see every season.</p><div class="scroll"><table class="dyn" id="dyn"></table></div>
+    <p class="note">Current managers only. 2008 had 16 teams, so its last place was 16th.</p>
+  </div></section>
+
+  <section class="band sec"><div class="wrap">
+    <h2>All-time standings</h2>
+    <p class="lede">Current managers, ranked by titles and then win percentage. Records are regular season. Playoffs mean finishing in the top eight, the same rule the spreadsheet uses. “Pts vs avg” compares each season’s points to that year’s league average, so eras with different scoring compare fairly. Tap a column to sort.</p>
+    <p class="hint">Swipe sideways for more columns.</p><div class="scroll"><table id="allt"></table></div>
+  </div></section>`;
+  const yrs=YEARS.map(y=>`<th><a href="#s-${y}">’${String(y).slice(2)}</a></th>`).join('');
+  const rowOf=(m,cls='')=>`<tr class="${cls}"><td class="nm">${mlink(m.name)}</td>${YEARS.map(y=>{const r=m.rs.find(r=>r.y==y);return `<td>${r?`<a class="cell ${fcls(r)}" href="#s-${y}" data-tip="${rowTip(r)}">${r.final}</a>`:`<span class="cell f0">·</span>`}</td>`}).join('')}</tr>`;
+  document.getElementById('dyn').innerHTML=`<thead><tr><th></th>${yrs}</tr></thead><tbody>${ACTIVE.map(m=>rowOf(m)).join('')}</tbody>`;
+  sortable('allt',[
+    {k:'name',h:'Manager',l:1,asc:1,s:m=>m.name,f:m=>mlink(m.name)},
+    {k:'n',h:'Seasons',s:m=>m.n,f:m=>m.n},
+    {k:'t',h:'Titles',s:m=>m.titles.length+m.wp/10,f:m=>m.titles.length?`<b>${m.titles.length}</b>`:'0'},
+    {k:'p',h:'Playoffs',s:m=>m.playoffs/m.n,f:m=>`${m.playoffs}/${m.n}`},
+    {k:'wl',h:'W-L',s:m=>m.w,f:m=>`${m.w}-${m.l}`},
+    {k:'wp',h:'Win %',s:m=>m.wp,f:m=>pct(m.wp)},
+    {k:'af',h:'Avg finish',asc:1,s:m=>m.avgF,f:m=>one(m.avgF)},
+    {k:'ix',h:'Pts vs avg',s:m=>m.idx,f:m=>(m.idx>=0?'+':'−')+Math.abs(m.idx*100).toFixed(1)+'%'},
+    {k:'e',h:'Earnings',s:m=>m.earn,f:m=>money(m.earn)},
+  ],ACTIVE,'t');
+}
+
+/* ---------- MANAGERS ---------- */
+function managers(){
+  const card=m=>`<a class="mc" href="#m-${slug(m.name)}">
+    <h3>${esc(m.name)}</h3>
+    <div class="tro">${m.titles.length?m.titles.map(y=>`<span class="chip">${y}</span>`).join(' '):m.first+'–'+m.last+(m.active?'':' · former member')}</div>
+    <div class="spark" aria-hidden="true">${YEARS.map(y=>{const r=m.rs.find(r=>r.y==y);return r?`<i class="${fcls(r)}" style="height:${(1-(r.final-1)/r.n)*100}%"></i>`:'<i></i>'}).join('')}</div>
+    <dl><div><dt>Record</dt><dd>${m.w}-${m.l}</dd></div><div><dt>Playoffs</dt><dd>${m.playoffs}/${m.n}</dd></div><div><dt>Earnings</dt><dd>${money(m.earn)}</dd></div></dl></a>`;
+  const act=ACTIVE, past=FORMER;
+  app.innerHTML=`<section class="phead band"><div class="wrap"><h1>Managers</h1><p class="sub">The ${act.length} managers in the ${LASTY} league, in all-time standings order, then everyone who came before. Each bar strip runs ${YEARS[0]}–${LASTY}; taller is a better finish.</p></div></section>
+  <section class="band"><div class="wrap"><div class="mgrs">${act.map(card).join('')}</div></div></section>
+  <section class="band sec"><div class="wrap"><h2>Former managers</h2><p class="lede">Managers no longer in the league.</p><div class="mgrs">${past.map(card).join('')}</div></div></section>`;
+}
+
+/* ---------- MANAGER ---------- */
+function manager(m){
+  const rs=m.rs;
+  const H=D.h2h[m.name];
+  const others=M.filter(x=>x!==m);
+  const acc=[
+    ['Championships',m.titles.length,listYears(m.titles),1],
+    ['Runner-up',m.seconds.length,listYears(m.seconds)],
+    ['Regular season winner',m.seeds1.length,listYears(m.seeds1)],
+    ['Scoring titles',m.crowns.length,m.crowns.length?listYears(m.crowns)+' · most points':'Most points in a season'],
+    ['10-win seasons',m.ten.length,listYears(m.ten)],
+    ['Longest playoff run',m.pStreak.len,m.pStreak.len?`straight seasons, ending ${m.pStreak.end}`:'—'],
+    ['Longest playoff drought',m.mStreak.len,m.mStreak.len?`straight misses, ending ${m.mStreak.end}`:'Never missed twice in a row'],
+    ['Sackos',m.lasts.length,m.lasts.length?listYears(m.lasts):'Never finished last'],
+  ];
+  if(m.comm.length)acc.push(['Years as commissioner',m.comm.length,listYears(m.comm)]);
+  const ch=m.titles.length?`Champion in ${m.titles.join(', ')}`:`Best finish: ${ord(m.best.final)} in ${m.best.y}`;
+  app.innerHTML=`<section class="phead band"><div class="wrap">
+    <a class="back" href="#managers">← All managers</a>
+    <h1>${esc(m.name)}</h1>
+    <p class="sub">${m.first}–${m.last} · ${plural(m.n,'season')}${m.active?'':' · former member'}${m.drought!==null&&m.active?` · last title ${m.titles[m.titles.length-1]}`:m.active&&!m.titles.length?' · still chasing a first title':''}</p>
+    ${m.titles.length||m.lasts.length?`<div class="chips">${m.titles.map(y=>`<a class="chip" href="#s-${y}">${y} champion</a>`).join('')}${m.lasts.map(y=>`<a class="chip sacko" href="#s-${y}">${y} Sacko</a>`).join('')}</div>`:''}
+    <div class="kf">
+      <div><b>${m.titles.length}</b>${m.titles.length==1?'title':'titles'}</div>
+      <div><b>${m.playoffs}/${m.n}</b>playoff appearances</div>
+      <div><b>${m.w}-${m.l}</b>regular season, ${pct(m.wp)}</div>
+      <div><b>${one(m.avgF)}</b>average finish</div>
+      <div><b>${m.lasts.length}</b>${m.lasts.length==1?'sacko':'sackos'}</div>
+      <div><b>${money(m.earn)}</b>career earnings</div>
+    </div></div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>${ch}</h2>
+    <p class="lede">Final finish each season (filled) against regular season finish (hollow). Up is better.</p>
+    <div class="card"><svg id="arc" width="100%" height="300" role="img" aria-label="Finish by season"></svg>
+    <div class="grid-key" style="margin:8px 0 0"><span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="var(--flag)" stroke="#13201a"/></svg>Title</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="var(--turf2)"/></svg>Made playoffs</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="var(--miss)" fill-opacity=".45"/></svg>Missed playoffs</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="var(--c5)"/></svg>Sacko</span><span><svg width="18" height="18"><circle cx="9" cy="9" r="5" fill="none" stroke="var(--mute)" stroke-width="2"/></svg>Regular season finish</span></div></div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap">
+    <h2>Accolades</h2><p class="lede">Counted from the season-by-season standings.</p>
+    <div class="acc">${acc.map(a=>`<div class="${a[3]&&a[1]?'hi':''}"><b>${a[1]}</b><span>${a[0]}</span><small>${a[2]}</small></div>`).join('')}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap cols">
+    <div><h3>Winnings by season</h3><p class="note" style="margin:4px 0 12px">${money(m.earn)} total${m.n14?` · ${money(m.net14)} net of buy-ins since 2014`:''}</p>
+      ${bars([...rs].reverse().map(r=>({k:r.y,v:r.earn,tip:`${r.y}: ${money(r.earn)}${SY[r.y].buy?' · buy-in '+money(SY[r.y].buy):''}<br>Finished ${ord(r.final)}`,final:r.final})),{fmt:money,gold:i=>i.final==1})}</div>
+    <div><h3>Scoring vs league average</h3><p class="note" style="margin:4px 0 12px">Points for, compared with that season’s average team. Career: ${(m.idx>=0?'+':'−')+Math.abs(m.idx*100).toFixed(1)}%.</p>
+      ${dbars([...rs].reverse().map(r=>({k:r.y,v:r.idx,tip:`${r.y}: ${r.pf.toFixed(1)} pts, ${ord(r.pfRank)} of ${r.n}`})),v=>(v>=0?'+':'−')+Math.abs(v*100).toFixed(0)+'%')}</div>
+  </div></section>
+
+  ${H?`<section class="band sec"><div class="wrap">
+    <h2>Head to head, 2013–2017</h2>
+    <p class="lede">The spreadsheet tracks individual matchups for these five seasons, playoffs included. Bar shows share of games won.</p>
+    ${(()=>{const it=Object.entries(H).map(([o,w])=>{const l=D.h2h[o]?.[m.name]||0;return{o,w,l}}).filter(x=>x.w+x.l).sort((a,b)=>(b.w-b.l)-(a.w-a.l)||b.w-a.w);const tw=it.reduce((a,x)=>a+x.w,0),tl=it.reduce((a,x)=>a+x.l,0);
+      return `<p style="margin:-6px 0 14px;font-weight:600">${tw}-${tl} overall</p>`+bars(it.map(x=>({k:`<a class="lnk" href="#m-${slug(x.o)}">${esc(nick(x.o))}</a>`,v:x.w/(x.w+x.l),tip:esc(`${m.name} ${x.w}-${x.l} vs ${x.o}`),lbl:x.w+'-'+x.l})),{max:1,fmt:v=>''})})()}
+  </div></section>`:''}
+
+  ${m.luckN?`<section class="band sec"><div class="wrap">
+    <h2>Schedule luck</h2>
+    <p class="lede">“All-play” pits every team against all eleven others every week, which strips out the schedule. Wins above the all-play pace mean a friendly schedule; below means bad luck. Available for ${S.filter(s=>s.rows[0].ap).map(s=>s.y).join(', ')}.</p>
+    <p style="font-weight:600;margin:-6px 0 14px">${m.luck>=0?'+':'−'}${Math.abs(m.luck).toFixed(1)} wins vs all-play pace across ${plural(m.luckN,'season')}</p>
+    ${dbars(rs.filter(r=>r.ap).reverse().map(r=>({k:r.y,v:r.luck,tip:`${r.y}: ${r.w}-${r.l} actual<br>All-play ${r.ap[0]}-${r.ap[1]}${r.ap[2]?'-'+r.ap[2]:''} (${pct(r.apPct)})`})),v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1))}
+  </div></section>`:''}
+
+  <section class="band sec"><div class="wrap">
+    <h2>Season by season</h2>
+    <p class="lede">One column per season. Hover or tap a finish for details; tap a year to open that season.</p>
+    <p class="hint">Swipe sideways for every season.</p><div class="scroll"><table class="sbs"><thead><tr><th></th>${rs.map(r=>`<th><a href="#s-${r.y}">’${String(r.y).slice(2)}</a></th>`).join('')}</tr></thead><tbody>
+      <tr><th class="rl">Finish</th>${rs.map(r=>`<td><a class="cell ${fcls(r)}" href="#s-${r.y}" data-tip="${rowTip(r)}">${ord(r.final)}</a></td>`).join('')}</tr>
+      <tr><th class="rl">Reg. season finish</th>${rs.map(r=>`<td><span class="v">${ord(r.reg)}</span></td>`).join('')}</tr>
+      <tr><th class="rl">W-L</th>${rs.map(r=>`<td><span class="v">${r.w}-${r.l}</span></td>`).join('')}</tr>
+      <tr><th class="rl">Points for</th>${rs.map(r=>`<td><span class="v ${r.pfRank==1?'lead':''}">${r.pf.toFixed(0)}${r.pfRank==1?' ★':''}</span></td>`).join('')}</tr>
+      <tr><th class="rl">Points against</th>${rs.map(r=>`<td><span class="v">${r.pa.toFixed(0)}</span></td>`).join('')}</tr>
+      <tr><th class="rl">Earnings</th>${rs.map(r=>`<td><span class="v">${r.earn?money(r.earn):'—'}</span></td>`).join('')}</tr>
+    </tbody></table></div>
+    <div class="grid-key" style="margin:12px 0 0"><span><i class="f1"></i>Champion</span><span><i class="f2"></i>2nd or 3rd</span><span><i class="f3"></i>Other playoff finish</span><span><i class="f4"></i>Missed playoffs</span><span><i class="f5"></i>Sacko</span></div>
+    <p class="note">★ led the league in points that season.</p>
+  </div></section>`;
+
+  observe(document.getElementById('arc'),svg=>{
+    const W=svg.clientWidth,Hh=300,pl=48,pr=16,pt=16,pb=30;if(W<120)return;
+    const N=Math.max(...rs.map(r=>r.n),12);
+    const x=y=>pl+10+(YEARS.indexOf(y))/(YEARS.length-1)*(W-pl-pr-20);
+    const yy=f=>pt+(f-1)/(N-1)*(Hh-pt-pb);
+    let g='';
+    for(const f of [1,4,8,12]) g+=`<line x1="${pl}" x2="${W-pr}" y1="${yy(f)}" y2="${yy(f)}" stroke="var(--line)"/><text x="${pl-8}" y="${yy(f)+4}" text-anchor="end" font-size="13" fill="var(--mute)">${ord(f)}</text>`;
+    g+=`<rect x="${pl}" y="${yy(8)}" width="${W-pl-pr}" height="${yy(12)-yy(8)}" fill="var(--c4)" opacity=".7"/>`;
+    const step=W<520?3:W<800?2:1;
+    YEARS.forEach((y,i)=>{if(i%step==0||y==LASTY)g+=`<text x="${x(y)}" y="${Hh-8}" text-anchor="middle" font-size="13" fill="var(--mute)">’${String(y).slice(2)}</text>`});
+    let path='',prev=null;
+    for(const r of rs){path+=(prev!==null&&r.y==prev+1?'L':'M')+x(r.y)+' '+yy(r.final);prev=r.y}
+    g+=`<path d="${path}" fill="none" stroke="var(--turf2)" stroke-width="2"/>`;
+    for(const r of rs){
+      g+=`<circle cx="${x(r.y)}" cy="${yy(r.reg)}" r="5" fill="var(--card)" stroke="var(--mute)" stroke-width="2"/>`;
+      g+=r.final==1?`<circle cx="${x(r.y)}" cy="${yy(1)}" r="8" fill="var(--flag)" stroke="#13201a" stroke-width="1.5"/>`:r.final==r.n?`<circle cx="${x(r.y)}" cy="${yy(r.final)}" r="7" fill="var(--c5)" stroke="var(--card)" stroke-width="2"/>`:r.pp?`<circle cx="${x(r.y)}" cy="${yy(r.final)}" r="6" fill="var(--turf2)" stroke="var(--card)" stroke-width="2"/>`:`<circle cx="${x(r.y)}" cy="${yy(r.final)}" r="6" fill="var(--miss)" fill-opacity=".45"/>`;
+      g+=`<rect x="${x(r.y)-14}" y="${pt-8}" width="28" height="${Hh-pt-pb+16}" fill="transparent" data-tip="${rowTip(r)}"/>`;
+    }
+    svg.innerHTML=g;
+  });
+}
+
+/* ---------- SEASON ---------- */
+function season(y){
+  const s=SY[y];
+  const R=[...s.rows].sort((a,b)=>a.final-b.final);
+  const hasAP=!!s.rows[0].ap;
+  const wk=D.weekly[y];
+  const awd=(lbl,r,extra,cls='')=>`<div class="${cls}"><small>${lbl}</small><b>${mlink(r.name)}</b><small>${extra}</small></div>`;
+  const fun=Object.entries(s.fun||{});
+  const pays=Object.entries(s.pay||{}).filter(([k])=>!/^(Total|Buy-in|Sacko)/.test(k)||(k.startsWith('Sacko')&&s.pay[k]));
+  const rise=[...s.rows].sort((a,b)=>(b.reg-b.final)-(a.reg-a.final))[0];
+  app.innerHTML=`<section class="phead band"><div class="wrap">
+    <nav class="yrs" aria-label="Seasons">${YEARS.map(v=>`<a href="#s-${v}" ${v==y?'aria-current="page"':''}>${v}</a>`).join('')}</nav>
+    <h1 style="margin-top:20px">${y}: ${esc(s.champ.name)} wins it${s.champ.reg>=5?` from the ${ord(s.champ.reg)} seed`:''}</h1>
+    <p class="sub">${s.n} teams · ${s.champ.g}-game regular season${s.c?` · commissioner: ${esc(s.c)}`:''}${s.buy?` · ${money(s.buy)} buy-in, ${money(s.pay.Total)} pot`:''}</p>
+    <div class="aw">
+      ${awd('Champion',s.champ,`${s.champ.w}-${s.champ.l} · ${money(s.champ.earn)}`,'gold')}
+      ${awd('Runner-up',s.second,`${s.second.w}-${s.second.l}`)}
+      ${awd('Third place',s.third,`${s.third.w}-${s.third.l}`)}
+      ${awd('#1 seed',s.top,`${s.top.w}-${s.top.l}, finished ${ord(s.top.final)}`)}
+      ${awd('Most points',s.scorer,`${s.scorer.pf.toFixed(1)} pts (${(s.scorer.idx*100).toFixed(0)}% above avg)`)}
+      ${awd('Sacko',s.last,`${s.last.w}-${s.last.l}, last place`)}
+    </div>
+  </div></section>
+
+  <section class="band"><div class="wrap cols">
+    <div><h3>Seed to finish</h3><p class="note" style="margin:4px 0 12px">${rise.reg>rise.final?`${esc(rise.name)} climbed furthest, from the ${ord(rise.reg)} seed to ${ord(rise.final)}.`:''} Left is regular-season seed, right is final finish.</p>
+    <div class="card"><svg id="slope" width="100%" height="${s.n*26+20}" role="img" aria-label="Seed to final finish"></svg></div></div>
+    <div><h3>Points for</h3><p class="note" style="margin:4px 0 12px">League average ${s.avg.toFixed(1)} points per team.</p>
+    ${bars([...s.rows].sort((a,b)=>b.pf-a.pf).map(r=>({k:esc(nick(r.name)),v:r.pf,tip:`${esc(r.name)}: ${r.pf.toFixed(1)} for, ${r.pa.toFixed(1)} against`,final:r.final})),{fmt:v=>v.toFixed(0),gold:i=>i.final==1,max:Math.max(...s.rows.map(r=>r.pf))})}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap">
+    <h2>Final standings</h2>
+    <table class="stack" style="margin-top:16px"><thead><tr><th>Finish</th><th class="l">Manager</th><th>Seed</th><th>W-L</th><th>Points for</th><th>Points against</th>${hasAP?'<th>All-play</th><th>Luck</th>':''}<th>Earnings</th></tr></thead>
+    <tbody>${R.map(r=>`<tr><td>${r.final==1?'<span class="chip">1st</span>':ord(r.final)}</td><td class="l">${mlink(r.name)}</td><td>${r.reg}</td><td>${r.w}-${r.l}</td><td>${r.pf.toFixed(1)}</td><td>${r.pa.toFixed(1)}</td>${hasAP?`<td>${r.ap[0]}-${r.ap[1]}${r.ap[2]?'-'+r.ap[2]:''}</td><td>${r.luck>=0?'+':'−'}${Math.abs(r.luck).toFixed(1)}</td>`:''}<td>${r.earn?money(r.earn):'—'}</td></tr>`).join('')}</tbody></table>
+    ${hasAP?`<p class="note">All-play: record if each team played all eleven others every week. Luck: actual wins minus the all-play pace.</p>`:''}
+    ${y<=2009?`<p class="note">Earnings for ${y} are estimates based on the 2014 payout structure.</p>`:''}
+    ${(s.notes||[]).map(n=>`<p class="note">${esc(n)}</p>`).join('')}
+  </div></section>
+
+  ${wk?`<section class="band sec"><div class="wrap">
+    <h2>Week by week</h2>
+    <p class="lede">Every regular-season score. Darker green is a bigger week; the darkest red is the low.</p>
+    <p class="hint">Swipe sideways for every week.</p><div class="scroll"><table class="heat" id="heat"></table></div>
+  </div></section>`:''}
+
+  ${fun.length||pays.length?`<section class="band sec"><div class="wrap cols">
+    ${fun.length?`<div><h3>Season notes</h3><div class="rec" style="margin-top:12px;grid-template-columns:minmax(0,1fr)">${fun.map(([k,v])=>`<div><small>${esc(k)}</small><p>${esc(v)}</p></div>`).join('')}</div></div>`:''}
+    ${pays.length?`<div><h3>Payout structure</h3><div style="--kw:8.5em;margin-top:12px">${bars(pays.map(([k,v])=>({k:esc(PAYL(k)),v,tip:esc(k)+': '+money(v)})),{fmt:money})}</div><p class="note">Pot ${money(s.pay.Total)} from a ${money(s.buy)} buy-in.</p></div>`:''}
+  </div></section>`:''}`;
+
+  if(wk){
+    const names=Object.keys(wk.sc).sort((a,b)=>(s.rows.find(r=>r.name==a)?.final||99)-(s.rows.find(r=>r.name==b)?.final||99));
+    const vals=names.flatMap(n=>wk.sc[n]);const lo=Math.min(...vals),hi=Math.max(...vals);
+    const nw=wk.sc[names[0]].length;
+    const col=v=>{const t=(v-lo)/(hi-lo);if(v==lo)return 'background:var(--c5);color:#fff';const a=(0.08+t*0.9).toFixed(2);return `background:color-mix(in srgb,var(--turf2) ${a*100}%,var(--card));color:${t>0.55?'#fff':'var(--ink)'}`};
+    document.getElementById('heat').innerHTML=`<thead><tr><th class="l">Manager</th>${Array.from({length:nw},(_,i)=>`<th>W${i+1}</th>`).join('')}</tr></thead><tbody>${names.map(n=>`<tr><th class="l">${esc(nick(n))}</th>${wk.sc[n].map((v,i)=>{const o=wk.sch[n]?.[i];const ov=o&&wk.sc[o]?wk.sc[o][i]:null;return `<td><div style="${col(v)}" data-tip="${esc(`${n} · week ${i+1}`)}<br>${v.toFixed(2)} pts${o?`<br>vs ${esc(o)}${ov!=null?` (${ov.toFixed(2)}) · ${v>ov?'won':v<ov?'lost':'tied'}`:''}`:''}">${v.toFixed(0)}</div></td>`}).join('')}</tr>`).join('')}</tbody>`;
+  }
+
+  observe(document.getElementById('slope'),svg=>{
+    const W=svg.clientWidth,lw=Math.min(120,W*0.3),pt=14,h=26;if(W<120)return;
+    const yy=k=>pt+(k-1)*h+6;
+    const x1=lw,x2=W-lw;
+    let g='';
+    const rs=[...s.rows].sort((a,b)=>(a.final==1)-(b.final==1));
+    for(const r of rs){
+      const c=r.final==1?'var(--flag)':r.final<r.reg?'var(--turf2)':'var(--mute)';
+      const wdt=r.final==1?4:2;
+      g+=`<line x1="${x1}" y1="${yy(r.reg)}" x2="${x2}" y2="${yy(r.final)}" stroke="${c}" stroke-width="${wdt}" opacity="${r.final<r.reg||r.final==1?1:.45}"/>`;
+      g+=`<circle cx="${x1}" cy="${yy(r.reg)}" r="4" fill="${c}"/><circle cx="${x2}" cy="${yy(r.final)}" r="4" fill="${c}"/>`;
+      g+=`<text x="${x1-10}" y="${yy(r.reg)+5}" text-anchor="end" font-size="14" fill="var(--ink)">${r.reg} ${esc(nick(r.name))}</text>`;
+      g+=`<text x="${x2+10}" y="${yy(r.final)+5}" font-size="14" fill="var(--ink)" font-weight="${r.final==1?700:400}">${esc(nick(r.name))} ${r.final}</text>`;
+      g+=`<line x1="${x1}" y1="${yy(r.reg)}" x2="${x2}" y2="${yy(r.final)}" stroke="transparent" stroke-width="14" data-tip="${rowTip(r)}"/>`;
+    }
+    svg.innerHTML=g;
+  });
+}
+
+/* ---------- RECORDS ---------- */
+function records(){
+  const ex=(arr,f,dir=-1)=>[...arr].sort((a,b)=>(f(a)-f(b))*dir)[0];
+  const rr=r=>`${mlink(r.name)}, ${ylink(r.y)}`;
+  const bestIdx=ex(ALL,r=>r.idx), worstIdx=ex(ALL,r=>r.idx,1);
+  const bestWp=ex(ALL.filter(r=>r.n==12),r=>r.wp*100-r.final);
+  const mostPF=ex(ALL,r=>r.ppg),fewPF=ex(ALL,r=>r.ppg,1);
+  const mostPA=ex(ALL,r=>r.pa/r.g);
+  const missed=ALL.filter(r=>!r.pp), made=ALL.filter(r=>r.pp);
+  const bestMiss=ex(missed,r=>r.wp*1000+r.idx);
+  const worstMade=ex(made,r=>r.wp*1000+r.idx,1);
+  const lowChamp=ex(S.map(s=>s.champ),r=>r.reg);
+  const worstChampRec=ex(S.map(s=>s.champ),r=>r.wp,1);
+  const flop=ex(S.map(s=>s.top),r=>r.final);
+  const scorerWon=S.filter(s=>s.scorer.final==1);
+  const repeats=S.filter((s,i)=>i&&S[i-1].champ.name==s.champ.name);
+  const luckRows=ALL.filter(r=>r.ap);
+  const lucky=ex(luckRows,r=>r.luck),unlucky=ex(luckRows,r=>r.luck,1);
+  const pStreak=ex(M,m=>m.pStreak.len), mStreak=ex(M,m=>m.mStreak.len);
+  const runner=ex(M,m=>m.seconds.length*10+m.finals.length);
+  const seedTop=ex(M,m=>m.seeds1.length), crown=ex(M,m=>m.crowns.length);
+  const lastM=ex(M,m=>m.lasts.length);
+  const ringless=CORE.filter(m=>m.active&&!m.titles.length&&m.n>=10);
+  const tie=(arr,f,v)=>arr.filter(x=>f(x)==v);
+  const names=a=>a.map(m=>mlink(m.name)).join(', ');
+  const crowns=tie(M,m=>m.crowns.length,crown.crowns.length),seeds=tie(M,m=>m.seeds1.length,seedTop.seeds1.length),lasts=tie(M,m=>m.lasts.length,lastM.lasts.length),pst=tie(M,m=>m.pStreak.len,pStreak.pStreak.len);
+  const cards=[
+    ['Best scoring season vs the league',`+${(bestIdx.idx*100).toFixed(1)}% above average`,`${rr(bestIdx)}: ${bestIdx.pf.toFixed(1)} points, finished ${ord(bestIdx.final)}.`],
+    ['Most points per game',`${mostPF.ppg.toFixed(1)} a week`,`${rr(mostPF)}, ${mostPF.w}-${mostPF.l}.`],
+    ['Fewest points per game',`${fewPF.ppg.toFixed(1)} a week`,`${rr(fewPF)}, ${fewPF.w}-${fewPF.l}.`],
+    ['Weakest offense vs the league',`${(worstIdx.idx*100).toFixed(1)}% below average`,`${rr(worstIdx)}: ${worstIdx.pf.toFixed(1)} points.`],
+    ['Toughest schedule faced',`${(mostPA.pa/mostPA.g).toFixed(1)} points against a week`,`${rr(mostPA)}, went ${mostPA.w}-${mostPA.l}.`],
+    ['Best record to miss the playoffs',`${bestMiss.w}-${bestMiss.l}`,`${rr(bestMiss)}, finished ${ord(bestMiss.final)}.`],
+    ['Worst record to reach the playoffs',`${worstMade.w}-${worstMade.l}`,`${rr(worstMade)}, finished ${ord(worstMade.final)}.`],
+    ['Lowest seed to win it all',`${ord(lowChamp.reg)} seed`,`${S.filter(s=>s.champ.reg==lowChamp.reg).map(s=>rr(s.champ)).join('; ')}.`],
+    ['Worst record by a champion',`${worstChampRec.w}-${worstChampRec.l}`,`${rr(worstChampRec)}.`],
+    ['Biggest #1 seed flop',`${ord(flop.final)} place`,`${rr(flop)} went ${flop.w}-${flop.l} and then fell to ${ord(flop.final)}.`],
+    ['Back-to-back champions',`${repeats.length} times`,repeats.map(s=>`${mlink(s.champ.name)} ${s.y-1}–${String(s.y).slice(2)}`).join('; ')+'.'],
+    ['Points leader who won the title',`${scorerWon.length} of ${S.length} seasons`,scorerWon.map(s=>rr(s.champ)).join('; ')+'.'],
+    ['Most runner-up finishes',`${runner.seconds.length}`,`${mlink(runner.name)}: ${runner.seconds.join(', ')}.`],
+    ['Most #1 seeds',`${seedTop.seeds1.length}`,seeds.map(m=>`${mlink(m.name)} (${m.seeds1.join(', ')})`).join('; ')+'.'],
+    ['Most scoring titles',`${crown.crowns.length}`,crowns.map(m=>`${mlink(m.name)} (${m.crowns.join(', ')})`).join('; ')+'.'],
+    ['Longest playoff streak',`${pStreak.pStreak.len} seasons`,pst.map(m=>`${mlink(m.name)}, through ${m.pStreak.end}`).join('; ')+'.'],
+    ['Longest playoff drought',`${mStreak.mStreak.len} seasons`,`${mlink(mStreak.name)}, through ${mStreak.mStreak.end}.`],
+    ['Most last-place finishes',`${lastM.lasts.length}`,lasts.map(m=>`${mlink(m.name)} (${m.lasts.join(', ')})`).join('; ')+'.'],
+    ['Luckiest season',`+${lucky.luck.toFixed(1)} wins vs all-play`,`${rr(lucky)}: ${lucky.w}-${lucky.l} on an all-play pace of ${lucky.xw.toFixed(1)} wins.`],
+    ['Unluckiest season',`${unlucky.luck.toFixed(1)} wins vs all-play`,`${rr(unlucky)}: ${unlucky.w}-${unlucky.l} on an all-play pace of ${unlucky.xw.toFixed(1)} wins.`],
+    ['Still chasing a ring',`${ringless.length} managers`,`${names(ringless)}, each with 10+ seasons and no title.`],
+  ];
+  const seedCount=Array.from({length:8},(_,i)=>({k:ord(i+1)+' seed',v:champSeeds.filter(x=>x==i+1).length,tip:S.filter(s=>s.champ.reg==i+1).map(s=>s.y+' '+esc(nick(s.champ.name))).join('<br>')||'No titles'}));
+  const commC={};for(const s of S){const c=commOf(s);(commC[c]??=[]).push(s.y)}
+  const odds=D.start;
+  app.innerHTML=`<section class="phead band"><div class="wrap"><h1>Record book</h1><p class="sub">The league’s own hall of records from the spreadsheet, plus everything that can be counted from ${S.length} seasons of standings.</p>
+    <div class="kf">${Object.entries(D.fun).slice(0,4).map(([k,v])=>`<div><b style="font-size:24px">${esc(k)}</b>${esc(v)}</div>`).join('')}</div></div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>From the league’s fun stats</h2>
+    <p class="lede">As recorded in the spreadsheet’s results summary.</p>
+    <div class="rec">${Object.entries(D.fun).slice(4).map(([k,v])=>`<div><small>${esc(k)}</small><p>${esc(v)}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap">
+    <h2>The numbers behind ${S.length} seasons</h2>
+    <p class="lede">Worked out from every season’s final standings. “Vs the league” compares a team’s points to that year’s average, so 2010 and 2024 sit on the same scale. Luck uses the all-play records available for ${S.filter(s=>s.rows[0].ap).map(s=>s.y).join(', ')}.</p>
+    <div class="rec">${cards.map(c=>`<div><small>${c[0]}</small><b>${c[1]}</b><p>${c[2]}</p></div>`).join('')}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap cols">
+    <div><h3>Titles by regular-season seed</h3><p class="note" style="margin:4px 0 12px">The top seed has won ${champSeeds.filter(x=>x==1).length} of ${S.length}. Champions’ average seed: ${(champSeeds.reduce((a,b)=>a+b,0)/S.length).toFixed(1)}.</p>
+      ${bars(seedCount,{fmt:v=>v})}</div>
+    <div><h3>Career earnings</h3><p class="note" style="margin:4px 0 12px">All seasons, 2007–2009 estimated.</p>
+      ${bars([...CORE].sort((a,b)=>b.earn-a.earn).map(m=>({k:esc(nick(m.name)),v:m.earn,tip:`${esc(m.name)}: ${money(m.earn)}<br>${money(m.earn/m.n)} a season`})),{fmt:money})}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap cols">
+    <div><h3>Net of buy-ins since 2014</h3><p class="note" style="margin:4px 0 12px">Winnings minus buy-ins for the seasons the spreadsheet records a buy-in (2014–${LASTY}).</p>
+      ${dbars(CORE.filter(m=>m.n14).sort((a,b)=>b.net14-a.net14).map(m=>({k:esc(nick(m.name)),v:m.net14,tip:`${esc(m.name)}: ${money(m.net14)} over ${plural(m.n14,'season')}`})),money)}</div>
+    <div><h3>The pot over time</h3><p class="note" style="margin:4px 0 12px">Total paid out each season.</p>
+      ${bars(S.map(s=>({k:s.y,v:s.pot,tip:`${s.y}: ${money(s.pot)}${s.buy?' · '+money(s.buy)+' buy-in':''}`})),{fmt:money})}</div>
+  </div></section>
+
+  <section class="band sec"><div class="wrap cols">
+    <div><h3>Can you survive a slow start?</h3><p class="note" style="margin:4px 0 12px">Share of teams that still made the playoffs after starting winless, 2013–2018, from the spreadsheet’s Stats tab.</p>
+      ${bars(Object.entries(odds).map(([k,v])=>({k:k+' start',v,tip:`${k}: ${(v*100).toFixed(0)}% made the playoffs`})),{max:1,fmt:v=>(v*100).toFixed(0)+'%'})}</div>
+    <div><h3>Commissioners</h3><p class="note" style="margin:4px 0 12px">Who ran the league, by season.</p>
+      ${bars(Object.entries(commC).sort((a,b)=>b[1].length-a[1].length).map(([k,v])=>({k:esc(k),v:v.length,tip:v.join(', ')})),{fmt:v=>plural(v,'year')})}
+      <p class="note">2022 is credited to Steve; the sheet calls it “technically Steve, but more of a free for all.”</p></div>
+  </div></section>`;
+}
+
+/* ---------- RIVALRIES ---------- */
+let rivSel='Mykas Degesys';
+function rivalries(){
+  const N=Object.keys(D.h2h);
+  const pairs=[];for(const a of N)for(const b of N)if(a<b){const w=D.h2h[a][b]||0,l=D.h2h[b][a]||0;if(w+l)pairs.push({a,b,w,l,g:w+l,m:Math.abs(w-l)})}
+  const lop=[...pairs].sort((x,y)=>y.m-x.m||y.g-x.g).slice(0,6);
+  const even=[...pairs].filter(p=>p.m==0).sort((x,y)=>y.g-x.g).slice(0,4);
+  const fmtP=p=>{const [h,lo]=p.w>=p.l?[p.a,p.b]:[p.b,p.a];return `${mlink(h)} leads ${mlink(lo)} ${Math.max(p.w,p.l)}-${Math.min(p.w,p.l)}`};
+  app.innerHTML=`<section class="phead band"><div class="wrap"><h1>Rivalries</h1><p class="sub">Head-to-head results for the ${N.length} managers who played 2013–2017, playoffs included. That is the stretch the spreadsheet tracks game by game.</p>
+    <div class="aw">${lop.slice(0,3).map(p=>`<div class="gold"><small>Most one-sided</small><b style="font-size:20px">${fmtP(p)}</b></div>`).join('')}</div></div></section>
+  <section class="band"><div class="wrap">
+    <h2>Every matchup</h2>
+    <p class="lede">Read across a row for that manager’s record against each opponent. Green means they won more than they lost. Pick a manager to highlight their row.</p>
+    <label for="riv" style="font-weight:600;margin-right:8px">Manager</label><select id="riv">${N.map(n=>`<option ${n==rivSel?'selected':''}>${esc(n)}</option>`).join('')}</select>
+    <p class="hint" style="margin-top:12px">Swipe sideways for every opponent.</p><div class="scroll" style="margin-top:16px"><table class="mx" id="mx"></table></div>
+  </div></section>
+  <section class="band sec"><div class="wrap cols">
+    <div><h3>Most lopsided</h3><div class="rec" style="grid-template-columns:minmax(0,1fr);margin-top:12px">${lop.map(p=>`<div><p>${fmtP(p)}</p></div>`).join('')}</div></div>
+    <div><h3>Dead even</h3><div class="rec" style="grid-template-columns:minmax(0,1fr);margin-top:12px">${even.map(p=>`<div><p>${mlink(p.a)} and ${mlink(p.b)}, ${p.w}-${p.l}</p></div>`).join('')}</div></div>
+  </div></section>`;
+  const draw=()=>{
+    document.getElementById('mx').innerHTML=`<thead><tr><th></th>${N.map(n=>`<th>${esc(nick(n))}</th>`).join('')}<th>Total</th></tr></thead><tbody>${N.map(a=>{let tw=0,tl=0;const cells=N.map(b=>{if(a==b)return '<td><div style="background:var(--c4)"></div></td>';const w=D.h2h[a][b]||0,l=D.h2h[b][a]||0;tw+=w;tl+=l;const t=w+l?w/(w+l):.5;const st=t>.5?`background:color-mix(in srgb,var(--turf2) ${(25+(t-.5)*150)|0}%,var(--card));color:${t>=.7?'#fff':'var(--ink)'}`:t<.5?`background:color-mix(in srgb,var(--neg) ${(20+(.5-t)*120)|0}%,var(--card))`:'background:var(--c4)';return `<td><div style="${st}" data-tip="${esc(`${a} vs ${b}: ${w}-${l}`)}">${w}-${l}</div></td>`}).join('');return `<tr class="${a==rivSel?'sel':''}" ${a==rivSel?'style="outline:2px solid var(--flag);outline-offset:-1px"':''}><th class="rh">${mlink(a)}</th>${cells}<td><div style="font-weight:700">${tw}-${tl}</div></td></tr>`}).join('')}</tbody>`;
+  };
+  draw();
+  document.getElementById('riv').onchange=e=>{rivSel=e.target.value;draw()};
+}
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1)||'home';
+  drawers.length=0;ro.disconnect();tip.classList.remove('on');
+  let navKey=h;
+  if(h.startsWith('m-')&&MN[h.slice(2)]){manager(MN[h.slice(2)]);navKey='managers'}
+  else if(/^s-\d{4}$/.test(h)&&SY[+h.slice(2)]){season(+h.slice(2));navKey='seasons'}
+  else if(h=='seasons'){season(LASTY)}
+  else if(h=='managers')managers();
+  else if(h=='records')records();
+  else if(h=='rivalries')rivalries();
+  else {home();navKey='home'}
+  document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')=='#'+navKey?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  const t={home:'Stop My Dynasty league history',managers:'Managers',seasons:'Seasons',records:'Record book',rivalries:'Rivalries'};
+  scrollTo(0,0);
+  if(h.startsWith('s-'))document.querySelector('.yrs [aria-current]')?.scrollIntoView({inline:'center',block:'nearest'});
+}
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
